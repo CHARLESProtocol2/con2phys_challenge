@@ -1,0 +1,15 @@
+.claude/
+.venv/
+Claude outputs/
+data/
+dataset_py/
+q2_cache/
+q6_cache/
+q7_cache/
+q8_cache/
+q11_cache/
+q12_cache/
+q15_cache/
+q3_cache/
+*.pkl
+*.log
