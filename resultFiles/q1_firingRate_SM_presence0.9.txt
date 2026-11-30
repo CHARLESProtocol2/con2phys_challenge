@@ -1,0 +1,22 @@
+Q1 - lowest firing rate. Per-mouse median unit rate (presence >= 0.9), n = 18 mice
+
+        mean (Hz)  CI low  CI high  N mice
+Area 1      7.103   6.007    8.231      18
+Area 2      4.422   3.727    5.194      18
+Area 3      5.864   4.946    6.883      18
+
+Friedman: chi2 = 10.111, p = 0.006374
+Pairwise Wilcoxon signed-rank (Holm):
+                  median_diff_Hz mice_a_lower       p  p_Holm
+pair                                                         
+Area 2 vs Area 1         -2.7009        16/18  0.0008  0.0025
+Area 2 vs Area 3         -1.4016        11/18  0.0539  0.1077
+Area 3 vs Area 1         -2.1068        12/18  0.0539  0.1077
+
+Sensitivity:
+                                    Area 1  Area 2  Area 3  lowest  Friedman p 2<1 mice  2<1 p_Holm 2<3 mice  2<3 p_Holm
+variant                                                                                                                 
+presence >= 0.9, median (primary)   7.1033  4.4225  5.8642  Area 2      0.0064    16/18      0.0025    11/18      0.1077
+no presence filter, median          6.8993  3.4777  5.3258  Area 2      0.0064    16/18      0.0001    12/18      0.0473
+presence >= 0.9, geometric mean     6.6002  4.1864  5.2804  Area 2      0.0021    16/18      0.0010    12/18      0.0966
+no presence filter, geometric mean  6.2893  3.3621  4.7634  Area 2      0.0004    17/18      0.0002    14/18      0.0112

@@ -1,0 +1,50 @@
+Q3 - sharp-wave ripple density. Detection on max ripple-amplitude channel per area (common-median ref), peak z 5, laminar sharp-wave contrast z > 2 vs random times; n = 18 mice
+
+Ripple-band amplitude on detection channel, median (uV): {1: 2.5, 2: 2.28, 3: 7.27}
+Fraction of events with sharp wave, median: {1: 0.06, 2: 0.1, 3: 0.31}
+
+Laminar sharp-wave peak-to-dip range:
+        median range (uV)  median null range (uV)  range / null (median) mice above null 95th pct
+Area 1          12.300000                     3.8                    3.7                    14/18
+Area 2          36.599998                     3.9                    8.5                    17/18
+Area 3         457.399994                    20.9                   22.0                    18/18
+Friedman p = 5.636e-07
+                 mice_a_higher         p    p_Holm
+pair                                              
+Area 3 vs Area 2         18/18  0.000008  0.000023
+Area 3 vs Area 1         18/18  0.000008  0.000023
+Area 2 vs Area 1         13/18  0.059937  0.059937
+
+        mean (SWR/min)  CI low  CI high  N mice
+Area 1           0.489   0.270    0.792      18
+Area 2           0.900   0.658    1.183      18
+Area 3           2.255   1.782    2.723      18
+
+Friedman: chi2 = 19.111, p = 7.081e-05
+Pairwise Wilcoxon signed-rank (Holm):
+                  median_diff mice_a_higher         p    p_Holm
+pair                                                           
+Area 3 vs Area 2     1.492728         15/18  0.000534  0.001068
+Area 3 vs Area 1     1.926820         17/18  0.000053  0.000160
+Area 2 vs Area 1     0.416275         13/18  0.013870  0.013870
+
+Coincidence (median over mice):
+                                 observed  chance
+pair                                             
+Area 1 events with Area 2 event     0.139   0.013
+Area 1 events with Area 3 event     0.273   0.011
+Area 2 events with Area 3 event     0.069   0.010
+Area 3 events with Area 2 event     0.090   0.011
+
+Robustness:
+                                                        N mice  Area 1  Area 2  Area 3 highest  Friedman p A3>A2 (mice, p_Holm) A3>A1 (mice, p_Holm) A2>A1 (mice, p_Holm)
+variant                                                                                                                                                                  
+SWR, peak 5 SD, contrast z > 2 (primary)                    18    0.49    0.90    2.25  Area 3    0.000071        15/18, 0.0011       17/18, 0.00016         13/18, 0.014
+SWR, peak 4 SD                                              18    0.78    1.44    3.45  Area 3    0.000071       15/18, 0.00066       17/18, 6.9e-05         13/18, 0.009
+SWR, peak 6 SD                                              18    0.28    0.52    1.33  Area 3    0.000163        14/18, 0.0017       17/18, 0.00016         13/18, 0.034
+SWR, stricter contrast z > 3                                18    0.13    0.33    1.02  Area 3    0.000071        15/18, 0.0011       17/18, 0.00011          13/18, 0.01
+SWR, single-channel sharp wave z > 2                        18    0.42    0.95    1.54  Area 3    0.000284         13/18, 0.024       16/18, 0.00098        15/18, 0.0095
+all events (no sharp-wave criterion), peak 5 SD             18    5.68    7.93    6.91  Area 2    0.004567            6/18, 0.3         15/18, 0.077         14/18, 0.014
+SWR primary, without mouse 2                                17    0.37    0.82    2.27  Area 3    0.000008       15/17, 0.00076       17/17, 4.6e-05         13/17, 0.011
+SWR primary, without noisiest mice (2, 10, 12, 14, 15)      13    0.35    0.88    2.22  Area 3    0.000196        11/13, 0.0093       13/13, 0.00073          10/13, 0.01
+SWR primary, without all line-noise mice (n = 6)             6    0.34    0.95    2.16  Area 3    0.030197            4/6, 0.44           6/6, 0.094            5/6, 0.44

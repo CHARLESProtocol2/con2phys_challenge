@@ -1,0 +1,23 @@
+Q2 - highest broadband LFP power. Mean over good channels per mouse and area, 1-100 Hz, mean-Welch, n = 18 mice
+
+        mean (uV^2)   CI low  CI high  N mice
+Area 1       2162.1   1353.5   3516.6      18
+Area 2      11039.3   9102.8  13107.0      18
+Area 3      58566.2  52921.9  64426.1      18
+
+Friedman: chi2 = 36.000, p = 1.523e-08
+Pairwise Wilcoxon signed-rank (Holm):
+                  median_ratio mice_a_higher         p    p_Holm
+pair                                                            
+Area 3 vs Area 2      5.383772         18/18  0.000008  0.000023
+Area 3 vs Area 1     33.772429         18/18  0.000008  0.000023
+Area 2 vs Area 1      6.239635         18/18  0.000008  0.000023
+
+Controls:
+                                           Area 1  Area 2  Area 3 highest A3>A2>A1 in    Friedman p  max pairwise p_Holm
+variant                                                                                                                 
+1-100 Hz, mean-Welch (primary)               2162   11039   58566  Area 3  18/18 mice  1.522998e-08             0.000023
+1-40 Hz, mean-Welch (line-noise control)     1769   10330   54959  Area 3  18/18 mice  1.522998e-08             0.000023
+1-100 Hz, median-Welch (artifact control)    1427    8711   48937  Area 3  18/18 mice  1.522998e-08             0.000023
+1-40 Hz, median-Welch                        1251    8204   45650  Area 3  18/18 mice  1.522998e-08             0.000023
+1-100 Hz, no channel QC                      2542   11394   58566  Area 3  18/18 mice  1.522998e-08             0.000023
