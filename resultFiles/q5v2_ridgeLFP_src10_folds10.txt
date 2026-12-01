@@ -1,0 +1,95 @@
+Q5 v2 - undirected connectivity as cross-area LFP prediction (ridge regression)
+N mice = 18; trials = correct, majority side, stim->end <= 5 s; 250 Hz; ERP removed; 10 evenly spaced source channels; 10-fold CV over contiguous trial blocks
+reference: raw vs local (minus median channel of the area)
+
+trials per mouse: m1=149, m2=395, m3=205, m4=257, m5=142, m6=180, m7=158, m8=225, m9=235, m10=282, m11=264, m12=84, m13=230, m14=229, m15=195, m16=237, m17=438, m18=256
+
+--- correlation mean r^2, raw ---
+        mean  CI low  CI high  # mice top
+pair                                     
+1-2   0.3275  0.2620   0.3903          12
+1-3   0.1836  0.1559   0.2115           2
+2-3   0.2867  0.2421   0.3271           4
+Friedman p = 1.72e-04
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3            16/18      0.000107  0.000214
+1-2 vs 2-3            12/18      0.154045  0.154045
+
+--- ridge R^2 (undirected), raw ---
+        mean  CI low  CI high  # mice top
+pair                                     
+1-2   0.5038  0.4198   0.5758           7
+1-3   0.5041  0.4537   0.5470           5
+2-3   0.5354  0.4745   0.5849           6
+Friedman p = 1.15e-01
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+2-3 vs 1-2            11/18      0.264526  0.334702
+2-3 vs 1-3            12/18      0.167351  0.334702
+
+trial-shuffle R^2 range: -0.0008 to 0.0004
+directional R^2 (raw):
+dir
+1?2    0.5385
+2?1    0.4690
+1?3    0.3773
+3?1    0.6308
+2?3    0.3805
+3?2    0.6902
+median dims for 95% of full R^2 (raw):
+pair
+1-2    1.0
+1-3    2.0
+2-3    1.0
+
+--- correlation mean r^2, local ---
+        mean  CI low  CI high  # mice top
+pair                                     
+1-2   0.0929  0.0387   0.1594           6
+1-3   0.0530  0.0391   0.0716          10
+2-3   0.0298  0.0160   0.0511           2
+Friedman p = 1.98e-03
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3             7/18      0.701881  0.701881
+1-2 vs 2-3            15/18      0.005600  0.011200
+
+--- ridge R^2 (undirected), local ---
+        mean  CI low  CI high  # mice top
+pair                                     
+1-2   0.2410  0.1431   0.3580           6
+1-3   0.2967  0.2471   0.3519          11
+2-3   0.1626  0.1037   0.2375           1
+Friedman p = 4.43e-04
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-3 vs 1-2            12/18      0.264526  0.264526
+1-3 vs 2-3            16/18      0.000191  0.000381
+
+trial-shuffle R^2 range: -0.0010 to 0.0001
+directional R^2 (local):
+dir
+1?2    0.2226
+2?1    0.2593
+1?3    0.1744
+3?1    0.4190
+2?3    0.1098
+3?2    0.2154
+median dims for 95% of full R^2 (local):
+pair
+1-2    2.0
+1-3    2.0
+2-3    2.0
+
+--- summary of variants ---
+                                                 1-2       1-3       2-3  top  # mice top  Friedman p top vs others, p (Holm)
+variant                                                                                                                      
+raw: correlation (mean r?)                  0.327528  0.183578  0.286734  1-2          12    0.000172       2.1e-04 / 1.5e-01
+raw: ridge R?, 10 source channels (MAIN)    0.503768  0.504072  0.535361  2-3           6    0.114559       3.3e-01 / 3.3e-01
+raw: ridge R?, all source channels          0.518070  0.533377  0.553576  2-3           6    0.178669       3.9e-01 / 4.2e-01
+raw: ridge R?, rank 1 only                  0.443499  0.429276  0.502670  2-3           9    0.028566       2.1e-02 / 2.4e-02
+local: correlation (mean r?)                0.092859  0.053050  0.029848  1-2           6    0.001985       7.0e-01 / 1.1e-02
+local: ridge R?, 10 source channels (MAIN)  0.240959  0.296699  0.162597  1-3          11    0.000443       2.6e-01 / 3.8e-04
+local: ridge R?, all source channels        0.260998  0.343663  0.202556  1-3          12    0.000618       3.8e-02 / 5.0e-04
+local: ridge R?, rank 1 only                0.183921  0.219143  0.127440  1-3          12    0.000618       2.8e-01 / 1.7e-03
