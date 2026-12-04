@@ -1,0 +1,118 @@
+Q5 v2 - spike-based undirected connectivity (noise correlation, jPECC)
+N mice = 14 (same as LFP; excluded [2, 10, 14, 15]); units >= 1 Hz; trials = correct, majority side, stim->end <= 5 s; noise corr = full-trial rates (trial start -> end); jPECC = 4 PCs per area, 10-ms bins, -0.2 to 0.8 s around stimulus, 10-fold CV, zero-lag diagonal
+
+--- noise correlation ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.0889  0.0503   0.1137           7
+1-3   0.0804  0.0301   0.1085           7
+2-3   0.0318  0.0063   0.0708           0
+Friedman p = 4.71e-03
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3             7/14      0.541626  0.541626
+1-2 vs 2-3            12/14      0.001221  0.002441
+
+--- noise correlation, slow drifts removed ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.0206  0.0113   0.0396          11
+1-3   0.0054 -0.0001   0.0119           1
+2-3   0.0058  0.0015   0.0187           2
+Friedman p = 2.44e-02
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3            11/14      0.005249  0.010498
+1-2 vs 2-3            11/14      0.024536  0.024536
+
+--- noise correlation, 90th percentile ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.3372  0.3057   0.4260           4
+1-3   0.3448  0.2771   0.4146           5
+2-3   0.3602  0.2990   0.4055           5
+Friedman p = 9.31e-01
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+2-3 vs 1-2             8/14      0.903198       1.0
+2-3 vs 1-3             5/14      1.000000       1.0
+
+--- noise correlation, 90th percentile, drifts removed ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.1674  0.1369   0.1731           6
+1-3   0.1375  0.1133   0.1595           3
+2-3   0.1496  0.1318   0.1924           5
+Friedman p = 2.57e-01
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3            10/14      0.090576  0.181152
+1-2 vs 2-3             7/14      0.903198  0.903198
+
+--- jPECC zero lag ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.2226  0.1093   0.2844           7
+1-3   0.1210  0.0903   0.1664           2
+2-3   0.1671  0.0948   0.2300           5
+Friedman p = 1.09e-01
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3            11/14      0.035278  0.070557
+1-2 vs 2-3             8/14      0.390991  0.390991
+
+--- jPECC at best lag (|lag| <= 200 ms) ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.2226  0.1311   0.2941           7
+1-3   0.1408  0.1025   0.1703           2
+2-3   0.1988  0.1209   0.2438           5
+Friedman p = 3.19e-01
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3            10/14      0.020264  0.040527
+1-2 vs 2-3             8/14      0.541626  0.541626
+
+median best lag (ms), lag = time(first area) - time(second area):
+pair
+1-2    20.0
+1-3    15.0
+2-3   -25.0
+
+--- variants ---
+                                                    n mice       1-2       1-3       2-3  top  # mice top  Friedman p top vs others, p (Holm)
+variant                                                                                                                                      
+noise correlation (MAIN)                                14  0.088898  0.080418  0.031770  1-2           7    0.004714       5.4e-01 / 2.4e-03
+noise correlation, ALL 18 mice                          18  0.095638  0.051623  0.029558  1-2          10    0.000269       2.0e-01 / 1.5e-04
+noise correlation, slow drifts removed                  14  0.020566  0.005408  0.005785  1-2          11    0.024373       1.0e-02 / 2.5e-02
+noise correlation, 90th percentile                      14  0.337211  0.344847  0.360168  2-3           5    0.931063       1.0e+00 / 1.0e+00
+noise correlation, 90th percentile, drifts removed      14  0.167395  0.137488  0.149576  1-2           6    0.257395       1.8e-01 / 9.0e-01
+noise correlation, 75th percentile                      14  0.208555  0.200946  0.190689  1-2           7    0.395118       6.3e-01 / 5.4e-01
+jPECC zero lag, 4 PCs (MAIN)                            14  0.222606  0.121024  0.167072  1-2           7    0.109232       7.1e-02 / 3.9e-01
+jPECC zero lag, 4 PCs, ALL 18 mice                      18  0.211314  0.108272  0.156012  1-2           9    0.091732       5.4e-02 / 3.5e-01
+jPECC zero lag, 10 PCs                                  14  0.237000  0.153027  0.197986  1-2           8    0.046355       5.9e-02 / 3.3e-01
+jPECC |lag| <= 50 ms, 4 PCs                             14  0.199999  0.112265  0.154761  1-2           7    0.109232       1.2e-01 / 4.6e-01
+jPECC at best lag (|lag| <= 200 ms), 4 PCs              14  0.222606  0.140768  0.198820  1-2           7    0.318907       4.1e-02 / 5.4e-01
+jPECC at best lag, 4 PCs, ALL 18 mice                   18  0.212462  0.139160  0.175549  1-2           9    0.411112       4.7e-02 / 5.5e-01
+
+--- trials / units per mouse ---
+       trials  units A1  units A2  units A3
+mouse                                      
+1         152        53        18         7
+2         395        37        19        18
+3         205        45        24        12
+4         257        28         5        16
+5         143        59        50        13
+6         188        32        18         8
+7         158        36        18        24
+8         229        33        18        21
+9         235        46        14        43
+10        282        21         4        12
+11        264        16        32        15
+12         84        19        10         9
+13        230        64        16        13
+14        229        17         5        15
+15        195        14        31        15
+16        237        51        24         7
+17        438        22        40        29
+18        256        14        19        11

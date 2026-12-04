@@ -1,0 +1,83 @@
+Q10 intrinsic timescale - additional checks (SM)
+main setting: window 1.0 s, bins 50 ms, FR >= 2.0 Hz, >= 3 fitted units per mouse x area unless stated
+statistics: mouse = unit; median over mice; Friedman on mice with all 3 areas; Wilcoxon shortest area vs others, Holm-corrected
+
+== Main results (Sections 4-5) ==
+        N mice  N neurons  Median tau (ms)  95% CI low  95% CI high
+Area 1      18        492          187.4       147.8        222.8
+Area 2      16        220          267.6       218.2        363.3
+Area 3      18        209           87.0        58.2        130.3
+Friedman (N = 16 mice): chi2 = 24.50, p = 4.79e-06
+           contrast  median_diff_ms mice_A3_shorter     p_raw    p_holm
+0  Area 3 vs Area 1      -53.802554           14/16  0.000214  0.000214
+1  Area 3 vs Area 2     -148.485035           16/16  0.000031  0.000061
+
+== All checks (tau in ms) ==
+                                                 A1_tau  A2_tau  A3_tau  N_A1  N_A2  N_A3 shortest  N_paired friedman_p top_vs_A1_p_holm top_vs_A1_shorter top_vs_A2_p_holm top_vs_A2_shorter
+check                                                                                                                                                                                        
+main: 1 s, 50 ms bins, FR >= 2 Hz, >= 3 units     187.4   267.6    87.0    18    16    18   Area 3        16    4.8e-06          2.1e-04             14/16          6.1e-05             16/16
+theta: plain fit, 10 ms bins, start <= 50 ms      134.9   292.1    25.6    18    15    18   Area 3        15    7.8e-07          3.1e-04             14/15          1.2e-04             15/15
+theta: oscillatory fit (all units), 10 ms bins    152.6   245.7    57.3    18    14    18   Area 3        14    2.1e-06          2.4e-04             14/14          2.4e-04             14/14
+theta: AIC-selected model, 10 ms bins             142.7   314.4    42.1    18    15    18   Area 3        15    3.1e-07          1.2e-04             15/15          1.2e-04             15/15
+theta: original fit rule, 10 ms bins              130.4   180.5    25.7    18    15    18   Area 3        15    4.2e-05          1.8e-04             14/15          1.2e-04             15/15
+theta: plain fit, 20 ms bins, start <= 50 ms      138.2   291.9    29.6    18    13    18   Area 3        13    7.2e-05          4.9e-04             13/13          4.9e-04             12/13
+theta: oscillatory fit (all units), 20 ms bins    163.1   265.2    72.5    18    15    18   Area 3        15    2.1e-06          1.2e-04             14/15          1.2e-04             15/15
+theta: AIC-selected model, 20 ms bins             156.9   289.8    63.4    18    15    18   Area 3        15    7.8e-07          1.2e-04             15/15          1.2e-04             15/15
+theta: original fit rule, 20 ms bins              134.4   209.3    30.6    18    15    18   Area 3        15    1.1e-05          1.2e-04             15/15          1.2e-04             15/15
+cell type: RS units only                          180.1   277.8    66.5    17    14    14   Area 3        11    1.1e-04          4.9e-03             10/11          2.0e-03             11/11
+cell type: FS units only                          253.8   283.6   120.1     4    11    16   Area 3         3                                                                                 
+cell type: FS units only, >= 2 units              232.8   320.7   112.8     8    13    17   Area 3         5    5.5e-01          8.8e-01               1/5          8.8e-01               3/5
+clock: excluding mouse 2                          188.8   258.2    86.1    17    15    17   Area 3        15    1.3e-05          4.3e-04             13/15          1.2e-04             15/15
+min units: >= 5 fitted neurons per mouse x area   187.4   258.2    87.0    18    15    18   Area 3        15    1.3e-05          4.3e-04             13/15          1.2e-04             15/15
+
+== Check 1: theta - % of neurons (FR >= 2 Hz) where the oscillatory model wins by AIC ==
+              neurons  osc_wins_pct  osc_wins_pct_median_over_mice  median_f_Hz_winners  median_c_winners
+bins_ms area                                                                                             
+10      1         530         48.87                          52.70                 4.35              0.31
+        2         288         37.85                          37.86                 5.83              0.15
+        3         237         54.43                          52.78                 6.18              0.66
+20      1         530         46.79                          49.49                 4.55              0.28
+        2         288         49.31                          50.00                 5.95              0.21
+        3         237         52.32                          44.95                 6.48              0.57
+
+== Check 2: fitted neurons per class ==
+cls    FS   RS  not classified (Q7 QC)  uncertain  All
+area                                                  
+1      36  421                      12         23  492
+2      60  147                       4          9  220
+3      76   87                      17         29  209
+All   172  655                      33         61  921
+unit-level median tau (ms) by class:
+cls      FS     RS  not classified (Q7 QC)  uncertain
+area                                                 
+1     149.5  180.6                   179.0      193.4
+2     289.0  253.4                   174.8      171.4
+3     167.3   65.6                    96.1       49.9
+FS vs RS within mouse x area (>= 2 of each class): per area N mice, median FS, median RS, FS shorter, Wilcoxon p
+  Area 1: N = 7, FS 149.5, RS 171.7, FS shorter 4/7, p = 0.578
+  Area 2: N = 11, FS 283.6, RS 246.3, FS shorter 5/11, p = 0.7
+  Area 3: N = 15, FS 131.8, RS 60.3, FS shorter 3/15, p = 0.000854
+
+== Check 3: clock alignment (lags relative to stim_start, s) ==
+       spike_lag_s  spike_peak_z  lfp_lag_s  lfp_peak_z  xcorr_offset_lfp_minus_spike_s  xcorr_r  first_spike_s  last_spike_s  lfp_duration_s
+mouse                                                                                                                                        
+1            0.035        15.277      0.050      32.291                            0.02    0.612          0.044      3347.991        3350.972
+2            0.185        21.536      6.814      44.926                            6.60    0.883         -6.445      4648.907        4655.478
+3            0.235         6.725      0.136      15.308                           -0.08    0.421          0.006      4102.625        4102.642
+4            0.125        38.269      0.154      80.759                            0.02    0.931          0.003      3934.143        3934.196
+5            0.215        10.915      0.178       8.458                           -0.03    0.390          0.001      3897.855        3897.864
+6            0.105        17.694      0.044      44.329                           -0.06    0.753          0.001      3544.780        3544.798
+7            0.215         9.579      0.166      10.091                           -0.08    0.451          0.011      5812.304        5812.326
+8            0.035        42.374      0.038      71.712                            0.00    0.819          0.012      4640.532        4640.534
+9            0.145        21.629      0.040      19.204                           -0.10    0.677          0.003      5109.228        5109.246
+10           0.185        20.446      0.210      13.937                            0.03    0.636          0.004      5103.474        5103.534
+11           0.195        10.459      0.056      22.515                            0.02    0.589          0.001      3277.946        3277.992
+12           0.215         5.915      5.290       5.893                           -0.13    0.190          0.001      4893.929        4893.928
+13           0.155        17.152      0.218      24.606                            0.04    0.687          0.001      4084.275        4084.326
+14           0.265         8.993      0.138      24.357                           -0.01    0.615          0.004      4221.181        4221.206
+15           0.245        13.509      0.192      15.634                           -0.04    0.660          0.002      3934.960        3934.984
+16           0.305         5.894      0.182       7.059                           -0.13    0.244          0.001      5033.978        5033.994
+17           0.275        16.376      0.134      31.707                           -0.10    0.771          0.003      6046.344        6046.362
+18           0.225        15.490      0.178      16.033                           -0.02    0.762          0.003      4295.977        4296.024
+mice with spike response not within 1 s of stim_start: none
+mice with LFP offset > 1 s from spikes: [2]

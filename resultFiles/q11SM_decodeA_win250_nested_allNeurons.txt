@@ -1,0 +1,175 @@
+Q11 SM - Which brain area contains most information about variable A?
+Decoder: shrinkage LDA (Ledoit-Wolf, equal priors) on sqrt spike counts, all neurons of an area; windows 250 ms, step 50 ms, inside segments trial_start->stim, stim->outcome (fwd + bwd from outcome), outcome->+1.0 s; >= 10 trials per class and >= 25 % of trials per window
+Nested selection: outer 5-fold stratified CV, best window chosen by inner 5-fold CV on training trials; metric = pooled held-out balanced accuracy (chance 0.5). Median over mice, 95 % CI = bootstrap of the median (10000 resamples); Friedman (mice with all 3 areas); Wilcoxon top vs others, Holm.
+
+--- trial QC and clock check per mouse ---
+       raw  missing  non_monotonic  too_long  valid  A=1 frac  A=0 trials  min out->end (s)  units A1  units A2  units A3  stim lag (s)  outcome lag (s)  spikes start (s)
+mouse                                                                                                                                                                     
+1      408        0              1         4    403      0.82          73              1.07        59        22         7         -0.32             0.08              0.04
+2      850        0              0        11    839      0.90          86              1.03        40        20        19          0.28            -0.02             -6.44
+3      478        5              0        25    448      0.81          83              1.04        47        26        12          0.23             0.08              0.01
+4      505        0              0        14    491      0.95          24              1.04        34         6        17          0.18            -0.07              0.00
+5      424        0              1        32    391      0.80          77              1.07        59        57        13         -0.27            -0.07              0.00
+6      471        0              0        17    454      0.81          88              1.03        33        24        10          0.18            -0.07              0.00
+7      476        0              1        82    393      0.82          70              1.04        39        29        25          0.23            -0.12              0.01
+8      663        0              1        30    632      0.79         134              1.03        33        32        25          0.08            -0.22              0.01
+9      580        0              0        47    533      0.85          81              1.04        52        32        49          0.18             0.43              0.00
+10     663        0              1        30    632      0.90          65              1.03        23         5        13          0.23            -0.02              0.00
+11     641        0              0        36    605      0.88          71              1.04        16        38        19          0.23            -0.12              0.00
+12     437        0              1        69    367      0.70         109              1.03        19        12        11          0.23            -0.12              0.00
+13     571        0              0        26    545      0.78         121              1.04        69        29        16          0.18             0.08              0.00
+14     505        0              0        26    479      0.75         118              1.04        18        10        16          0.33             0.13              0.00
+15     458        0              0        34    424      0.64         153              1.04        14        33        15          0.23            -0.02              0.00
+16     626        0              0        38    588      0.83          99              1.04        56        37         7         -0.27             0.03              0.00
+17     994        1              0        12    981      0.82         181              1.08        24        44        36          0.23             0.03              0.00
+18     623        0              0        10    613      0.79         126              1.04        14        22        12          0.33             0.08              0.00
+total: raw 10373, missing 6, non-monotonic 6, > 10 s 543, valid 9818
+clock check: lag = time of the largest PSTH deviation from the median (+/-10 s, 50 ms bins); flag if |outcome lag| > 1 s. Flagged mice: none
+
+--- MAIN: nested balanced accuracy, all neurons, 250 ms ---
+        median   ci_lo   ci_hi  n_mice
+Area 1  0.8138  0.7736  0.8932    18.0
+Area 2  0.7993  0.6554  0.8591    18.0
+Area 3  0.7035  0.6611  0.7621    18.0
+Friedman chi2 = 4.000, p = 0.135, n = 18 mice
+            pair  n  top_wins       p  p_holm
+Area 1 vs Area 2 18        10 0.32473 0.32473
+Area 1 vs Area 3 18        14 0.00158 0.00316
+top area per mouse: {'Area 1': 9, 'Area 2': 8, 'Area 3': 1}
+
+per mouse (MAIN accuracy and number of neurons):
+       Area 1  Area 2  Area 3  n Area 1  n Area 2  n Area 3
+mouse                                                      
+1      0.8216  0.8398  0.7083        59        22         7
+2      0.8278  0.8643  0.6988        40        20        19
+3      0.8888  0.8880  0.6286        47        26        12
+4      0.8060  0.7995  0.4970        34         6        17
+5      0.7345  0.8225  0.7344        59        57        13
+6      0.9002  0.6504  0.6622        33        24        10
+7      0.7807  0.5078  0.7158        39        29        25
+8      0.9020  0.8934  0.9141        33        32        25
+9      0.9905  0.7044  0.8252        52        32        49
+10     0.6739  0.5813  0.6643        23         5        13
+11     0.7853  0.9569  0.5961        16        38        19
+12     0.6379  0.7105  0.6452        19        12        11
+13     0.9080  0.6554  0.7333        69        29        16
+14     0.8560  0.6452  0.7908        18        10        16
+15     0.7320  0.7991  0.6943        14        33        15
+16     0.7666  0.6469  0.6599        56        37         7
+17     0.7928  0.8538  0.8367        24        44        36
+18     0.8976  0.9364  0.9015        14        22        12
+
+--- label shuffle (mean of 5 shuffles per mouse) ---
+        median   ci_lo   ci_hi  n_mice
+Area 1  0.4929  0.4858  0.5043    18.0
+Area 2  0.4930  0.4751  0.5016    18.0
+Area 3  0.4872  0.4769  0.5176    18.0
+
+--- per-segment nested accuracy (median over mice) ---
+        trial start -> stim  stim -> outcome  outcome -> +1 s
+Area 1               0.5216           0.5867           0.8138
+Area 2               0.5130           0.5264           0.7993
+Area 3               0.5004           0.5280           0.7035
+trial start -> stim: Friedman p = 0.946 (n = 18); top = Area 1; Area 1 vs Area 2: 10/18, p_Holm = 1; Area 1 vs Area 3: 9/18, p_Holm = 1
+stim -> outcome: Friedman p = 0.211 (n = 18); top = Area 1; Area 1 vs Area 2: 11/18, p_Holm = 0.308; Area 1 vs Area 3: 13/18, p_Holm = 0.308
+outcome -> +1 s: Friedman p = 0.135 (n = 18); top = Area 1; Area 1 vs Area 2: 10/18, p_Holm = 0.347; Area 1 vs Area 3: 14/18, p_Holm = 0.00258
+segment of the chosen window (% of outer folds):
+                     Area 1  Area 2  Area 3
+outcome -> +1 s        97.8    88.9    91.1
+stim -> outcome         2.2     6.7     5.6
+trial start -> stim     0.0     4.4     3.3
+
+--- equal N = 10 (20 draws) ---
+        median   ci_lo   ci_hi  n_mice
+Area 1  0.7086  0.6723  0.7660    18.0
+Area 2  0.6754  0.6130  0.7564    16.0
+Area 3  0.6749  0.6172  0.7149    16.0
+Friedman p = 0.607, n = 14
+            pair  n  top_wins       p  p_holm
+Area 1 vs Area 2 14         8 0.21655 0.30615
+Area 1 vs Area 3 14         9 0.15308 0.30615
+
+--- accuracy vs N (median over mice with >= N neurons; number of mice in brackets) ---
+Area 1: N=5: 0.656 (18), N=10: 0.709 (18), N=15: 0.729 (16), N=20: 0.745 (13), N=30: 0.784 (11), N=40: 0.828 (7)
+Area 2: N=5: 0.624 (18), N=10: 0.675 (16), N=15: 0.731 (14), N=20: 0.752 (14), N=30: 0.779 (7)
+Area 3: N=5: 0.639 (18), N=10: 0.675 (16), N=15: 0.717 (10), N=20: 0.782 (4)
+MAIN accuracy vs number of neurons (all mouse x area): Spearman rho = 0.461, p = 0.00045
+
+--- robustness ---
+MAIN (all neurons, 250 ms, all segments):
+    Area 1: 0.814 [0.774, 0.893] (n=18)
+    Area 2: 0.799 [0.655, 0.859] (n=18)
+    Area 3: 0.704 [0.661, 0.762] (n=18)
+    top: Area 1
+    Friedman p (n): 0.14 (18)
+    top vs others: Area 2: 10/18, p=0.32; Area 3: 14/18, p=0.0032
+equal N = 10 neurons (20 draws):
+    Area 1: 0.709 [0.672, 0.766] (n=18)
+    Area 2: 0.675 [0.613, 0.756] (n=16)
+    Area 3: 0.675 [0.617, 0.715] (n=16)
+    top: Area 1
+    Friedman p (n): 0.61 (14)
+    top vs others: Area 2: 8/14, p=0.31; Area 3: 9/14, p=0.31
+window 500 ms:
+    Area 1: 0.838 [0.766, 0.893] (n=18)
+    Area 2: 0.772 [0.679, 0.890] (n=18)
+    Area 3: 0.699 [0.652, 0.756] (n=18)
+    top: Area 1
+    Friedman p (n): 0.024 (18)
+    top vs others: Area 2: 10/18, p=0.37; Area 3: 15/18, p=0.00084
+within B (mean of B=0, B=1):
+    Area 1: 0.824 [0.764, 0.854] (n=18)
+    Area 2: 0.764 [0.674, 0.875] (n=18)
+    Area 3: 0.701 [0.639, 0.782] (n=18)
+    top: Area 1
+    Friedman p (n): 0.066 (18)
+    top vs others: Area 2: 9/18, p=0.35; Area 3: 14/18, p=0.0011
+within B = 0 only:
+    Area 1: 0.807 [0.766, 0.883] (n=18)
+    Area 2: 0.788 [0.656, 0.882] (n=18)
+    Area 3: 0.701 [0.661, 0.789] (n=18)
+    top: Area 1
+    Friedman p (n): 0.0021 (18)
+    top vs others: Area 2: 12/18, p=0.23; Area 3: 16/18, p=0.0013
+within B = 1 only:
+    Area 1: 0.793 [0.742, 0.863] (n=18)
+    Area 2: 0.753 [0.661, 0.862] (n=18)
+    Area 3: 0.685 [0.615, 0.775] (n=18)
+    top: Area 1
+    Friedman p (n): 0.056 (18)
+    top vs others: Area 2: 10/18, p=0.44; Area 3: 14/18, p=0.024
+segment: trial start -> stim:
+    Area 1: 0.522 [0.477, 0.537] (n=18)
+    Area 2: 0.513 [0.466, 0.529] (n=18)
+    Area 3: 0.500 [0.481, 0.532] (n=18)
+    top: Area 1
+    Friedman p (n): 0.95 (18)
+    top vs others: Area 2: 10/18, p=1; Area 3: 9/18, p=1
+segment: stim -> outcome:
+    Area 1: 0.587 [0.531, 0.601] (n=18)
+    Area 2: 0.526 [0.503, 0.564] (n=18)
+    Area 3: 0.528 [0.490, 0.574] (n=18)
+    top: Area 1
+    Friedman p (n): 0.21 (18)
+    top vs others: Area 2: 11/18, p=0.31; Area 3: 13/18, p=0.31
+segment: outcome -> +1 s:
+    Area 1: 0.814 [0.774, 0.893] (n=18)
+    Area 2: 0.799 [0.660, 0.859] (n=18)
+    Area 3: 0.704 [0.661, 0.762] (n=18)
+    top: Area 1
+    Friedman p (n): 0.14 (18)
+    top vs others: Area 2: 10/18, p=0.35; Area 3: 14/18, p=0.0026
+excluding clock-flagged mice (none flagged):
+    Area 1: 0.814 [0.774, 0.893] (n=18)
+    Area 2: 0.799 [0.655, 0.859] (n=18)
+    Area 3: 0.704 [0.661, 0.762] (n=18)
+    top: Area 1
+    Friedman p (n): 0.14 (18)
+    top vs others: Area 2: 10/18, p=0.32; Area 3: 14/18, p=0.0032
+label shuffle (5 per mouse):
+    Area 1: 0.493 [0.486, 0.504] (n=18)
+    Area 2: 0.493 [0.475, 0.502] (n=18)
+    Area 3: 0.487 [0.477, 0.518] (n=18)
+    top: Area 2
+    Friedman p (n): 0.8 (18)
+    top vs others: Area 1: 10/18, p=1; Area 3: 10/18, p=1

@@ -1,0 +1,358 @@
+=====[0] markdown (708 chars)
+# Q10 — Which brain area has the shortest intrinsic neuronal timescale during baseline activity?
+
+**Approach (Murray et al., 2014).** For each neuron, take the spike counts in the **1 s before stimulus onset** (50 ms bins).
+Correlate the counts of every pair of bins *across trials*, average by lag (50–950 ms), and fit
+$\rho(\Delta)=A\,e^{-\Delta/\tau}+B$. **τ** is the neuron's intrinsic timescale.
+
+**Statistics.** Neurons recorded in the same mouse are **not independent**, and τ is not normally distributed.
+The **mouse is the unit of observation (N = 18)**: each mouse contributes one median τ per area. Areas are compared with
+paired, non-parametric tests, and CIs come from a mouse-level bootstrap.
+
+
+=====[1] markdown (1658 chars)
+Areas are stacked: **Area 1, Area 2, Area 3**. All plots use this order. Data used: `spikes.npy`, `clusters.npy`, `brain_area.npy` (SUA, 30 kHz sorted) and `trial_data.csv`. No LFP.
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Signal | SUA spike counts, 50 ms bins |
+| 2 | Spatial unit | τ per neuron → **median per mouse × area** |
+| 3 | Temporal unit | 1.0 s before `stim_start`, per trial (never overlapping the previous trial) |
+| 4 | Math operation | across-trial bin–bin Pearson correlation → ρ(lag) → exponential fit → τ |
+| 5 | Aggregation | median over neurons within a mouse, then median over **18 mice** |
+
+## 1 · Study design
+
+| Component | Specification |
+|---|---|
+| Unit | **Mouse** (N = 18); neurons are nested within mice |
+| Signal | SUA spike counts (50 ms bins) |
+| Time window | `[stim_start − 1.0 s, stim_start)`; trial kept only if the window starts after the previous `trial_end` |
+| Metric | $\rho(k\Delta t)=\mathrm{mean}_i\,\mathrm{corr}_{trials}(n_i,n_{i+k})$; fit $Ae^{-\Delta/\tau}+B$ from the peak lag; accept if $A>0$, 5 ms < τ < window |
+| Normalization | Pearson correlation removes each neuron's rate/variance scale; $B$ absorbs slow across-session drifts |
+| Confound controls | Baseline FR ≥ 2 Hz (sparse counts give noisy ρ, checked in §2); ≥ 3 fitted neurons per mouse × area |
+| Comparison | Area 1 vs 2 vs 3, **paired within mouse** |
+| Uncertainty | Distribution + Q–Q checks → Friedman + Wilcoxon signed-rank (Holm); 95 % CI by mouse-level hierarchical bootstrap (10 000×) |
+| Robustness | Window 0.5 / 1.0 / 1.5 s × bins 10–50 ms; FR threshold 1 / 2 / 5 Hz |
+| Interpretation | Relative ranking, not absolute τ |
+=====[2] markdown (59 chars)
+## 2 · Data, valid baseline & low-firing check (Stages 1–3)
+=====[3] code (949 chars)
+%matplotlib inline
+import numpy as np, pandas as pd, xarray as xr, matplotlib.pyplot as plt, warnings
+from pathlib import Path
+from scipy import stats
+from scipy.optimize import curve_fit
+warnings.fil
+=====[4] code (1605 chars)
+def load_mouse(m):
+    d = DATA_ROOT / str(m)
+    spk, clu = np.load(d / "spikes.npy"), np.load(d / "clusters.npy")
+    ba = np.load(d / "brain_area.npy", allow_pickle=True).item()
+    o = np.argsort(
+=====[5] markdown (368 chars)
+*The 1 s window (main analysis) fits in practically every trial, and the 1.5 s window in about 95 %. Only about 30 % of trials have
+1 s between `trial_start` and the stimulus. The 1 s window therefore
+=====[6] code (2055 chars)
+def exp_decay(lag, A, tau, B):
+    return A * np.exp(-lag / tau) + B
+
+def unit_autocorr(st, stims, window, bin_s):
+    # counts: trials × bins → across-trial correlation of every bin pair → mean per lag
+    nb = int(round(window / bin_s))
+    edges = stims[:, None] - window + np.arange(nb + 1)[None] * bin_s
+    cnt = np.diff(np.searchsorted(st, edges), axis=1)
+    C = np.corrcoef(cnt.T)
+    rho = np.array([np.nanmean(np.diag(C, k)) for k in range(1, nb)])
+    return cnt, C, rho
+
+def fit_tau(lag, rho, window):
+    # Fit from the lag where ρ peaks: the first lag is often depressed by refractoriness/bursting (Murray 2014).
+    ok = np.isfinite(rho)
+    if ok.sum() < 4:
+        return np.nan, (np.nan,) * 3
+    start = int(np.argmax(np.where(ok, rho, -np.inf)[: max(1, len(rho) // 2)]))
+    ok[:start] = False
+    if ok.sum() < 4:
+        return np.nan, (np.nan,) * 3
+    try:
+        p, _ = curve_fit(exp_decay, lag[ok], rho[ok], p0=[max(rho[ok][0], 0.05), 0.1, 0],
+                         bounds=([0, 1e-3, -1], [2, 10, 1]), maxfev=5000)
+    except RuntimeError:
+        return np.nan, (np.nan,) * 3
+    return (p[1] if 0.005 < p[1] < window else np.nan), tuple(p)
+
+def run(window, bin_s):
+    # One row per neuron: mouse, area, baseline FR, τ (ms). Also returns ρ(lag) per neuron.
+    rows, rhos = [], {}
+    lag = np.arange(1, int(round(window / bin_s))) * bin_s
+    for m, d in data.items():
+        stims = valid_stims(d["trials"], window)
+        for cid, st in d["units"].items():
+            cnt, _, rho = unit_autocorr(st, stims, window, bin_s)
+            fr = cnt.sum() / (len(stims) * window)
+            tau = fit_tau(lag, rho, window)[0] if fr >= 0.5 else np.nan
+            rows.append(dict(mouse=m, cid=cid, area=d["area"][cid], fr=fr, tau_ms=tau * 1e3))
+            rhos[(m, cid)] = rho
+    return pd.DataFrame(rows), lag, rhos
+
+units, LAG, RHOS = run(WINDOW, BIN)
+print(units.groupby("area").agg(neurons=("cid", "size"), fr_ge_2Hz=("fr", lambda f: (f >= MIN_FR).sum()),
+                                fitted=("tau_ms", "count")))
+=====[7] markdown (631 chars)
+**The fitting pipeline, step by step (one example mouse).**
+① Which trials provide a clean baseline window. ② How pairs of bins map onto lags. ③ ρ(lag) for every neuron of the mouse,
+grouped by area i
+=====[8] code (8710 chars)
+# ── Fitting pipeline step by step, for one example mouse (areas in probe order: top = superficial) ──
+EX_MOUSE = 1
+d = data[EX_MOUSE]
+nb = len(LAG) + 1
+
+# ① Which trials give a valid baseline? The window must not reach back into the previous trial.
+tr = d["trials"].dropna(subset=["stim_start"]).reset_index(drop=True)
+stim = tr.stim_start.values
+prev_end = tr.trial_end.shift(1).fillna(-np.inf).values
+valid = stim - WINDOW >= prev_end
+
+# ③ ρ(lag) of every neuron in this mouse, grouped by area, sorted by τ within area
+u = units[units.mouse == EX_MOUSE].copy()
+u["tau_plot"] = u.tau_ms.where(u.fr >= MIN_FR)
+u = u.sort_values(["area", "tau_plot"], na_position="last").reset_index(drop=True)
+R = np.array([RHOS[(EX_MOUSE, c)] for c in u.cid])
+
+# ④ One representative neuron per area (median τ among neurons ≥ MIN_FR)
+def pick(a):
+    v = u[(u.area == a) & u.tau_plot.notna()]
+    return v.iloc[(v.tau_plot - v.tau_plot.median()).abs().argmin()]
+examples = {a: pick(a) for a in AREAS}
+
+fig, ax = plt.subplots(2, 3, figsize=(21, 12))
+
+# ① valid-trial timeline, aligned to stimulus onset
+a0 = ax[0, 0]
+y = np.arange(len(tr))
+a0.hlines(y, np.maximum(prev_end - stim, -3), 0, color="lightgrey", lw=1, label="time since previous trial_end")
+a0.hlines(y[valid], -WINDOW, 0, color="seagreen", lw=1.6, label=f"baseline window ({WINDOW:.0f} s), valid")
+a0.hlines(y[~valid], -WINDOW, 0, color="crimson", lw=2.5, label="window overlaps previous trial → rejected")
+a0.scatter(tr.trial_start - stim, y, marker="|", s=12, color="k", label="trial_start")
+a0.axvline(0, color="k", lw=2)
+a0.set(xlim=(-3, 0.3), xlabel="Time relative to stimulus (s)", ylabel="Trial #",
+       title=f"① Valid trials: {valid.sum()}/{len(valid)}")
+a0.legend(fontsize=10, loc="lower left"); a0.invert_yaxis()
+
+# ② how bin pairs map onto lags: every off-diagonal k of C_ij is one lag (k × bin)
+a1 = ax[0, 1]
+K = np.abs(np.subtract.outer(np.arange(nb), np.arange(nb))) * BIN * 1e3
+im = a1.imshow(np.where(np.triu(np.ones((nb, nb)), 1) > 0, K, np.nan), cmap="viridis")
+plt.colorbar(im, ax=a1, label="lag (ms)")
+for k in [1, 5, 10, 15]:
+    if k < nb:
+        a1.annotate(f"{k * BIN * 1e3:.0f} ms", (k + 1.5, 1.5), color="w" if k < 10 else "k", fontsize=11)
+a1.set(xlabel="bin j", ylabel="bin i", title=f"② Lag map: {nb} bins × {BIN*1e3:.0f} ms → {nb-1} lags\n"
+       "ρ(lag) = mean of one diagonal")
+
+# ③ ρ(lag) heat map for all neurons of this mouse + their fitted τ (black dots)
+a2 = ax[0, 2]
+im = a2.imshow(R, aspect="auto", cmap="magm
+=====[9] markdown (667 chars)
+*How to read the threshold figure:*
+* **Below 1 Hz, τ is noise.** Odd- and even-trial τ estimates do not agree (Spearman r ≈ −0.1). Most 50 ms bins are empty,
+  so ρ(lag) is dominated by chance coinci
+=====[10] markdown (294 chars)
+**Low-firing check.** At 1 Hz, a 50 ms bin holds on average 0.05 spikes, so most bins are zero and the correlations are
+dominated by noise. The plot below shows how fit success and the spread of τ dep
+=====[11] code (1573 chars)
+fr_bins = [0.5, 1, 2, 5, 10, 20, 200]
+units["fr_bin"] = pd.cut(units.fr, fr_bins)
+g = units.groupby("fr_bin", observed=True)
+fig, ax = plt.subplots(1, 3, figsize=(18, 4.8))
+ax[0].bar(range(len(g)), g.
+=====[12] markdown (195 chars)
+## 3 · Metric: from spikes to τ (Stage 4)
+① Bin the baseline counts (trials × bins). ② Correlate each pair of bins across trials. ③ Average by lag.
+④ Fit the exponential from the peak lag onward.
+=====[13] code (1843 chars)
+ex = units[(units.area == 1) & units.tau_ms.between(100, 300)].sort_values("fr").iloc[-1]   # example neuron
+d = data[ex.mouse]
+cnt, C, rho = unit_autocorr(d["units"][ex.cid], valid_stims(d["trials"], WINDOW), WINDOW, BIN)
+tau, (A, T, B) = fit_tau(LAG, rho, WINDOW)
+
+fig, ax = plt.subplots(1, 3, figsize=(18, 5))
+im = ax[0].imshow(cnt, aspect="auto", cmap="Greys", interpolation="nearest", extent=[-WINDOW * 1e3, 0, len(cnt), 0])
+ax[0].set(xlabel="Time to stimulus (ms)", ylabel="Trial", title="① Baseline spike counts"); plt.colorbar(im, ax=ax[0])
+im = ax[1].imshow(C, cmap="RdBu_r", vmin=-.4, vmax=.4)
+ax[1].set(xlabel="bin j", ylabel="bin i", title="② Across-trial corr $C_{ij}$"); plt.colorbar(im, ax=ax[1])
+ax[2].plot(LAG * 1e3, rho, "o", ms=8, color=COL[1])
+xx = np.linspace(LAG[np.argmax(rho[:len(rho) // 2])], LAG[-1], 200)
+ax[2].plot(xx * 1e3, exp_decay(xx, A, T, B), "k", lw=2.5, label=f"τ = {tau * 1e3:.0f} ms")
+ax[2].set(xlabel="Lag (ms)", ylabel="ρ", title="③④ ρ(lag) + exponential fit"); ax[2].legend()
+fig.suptitle(f"Example neuron — mouse {ex.mouse}, unit {ex.cid}, {LBL[1]}, {ex.fr:.1f} Hz", fontsize=16)
+plt.tight_layout(); plt.show()
+
+# Area-average ρ(lag), panels stacked in probe order
+fig, axes = plt.subplots(3, 1, figsize=(9, 9), sharex=True)
+for ax, a in zip(axes, AREAS):
+    R = np.array([RHOS[(r.mouse, r.cid)] for r in units[(units.area == a) & (units.fr >= MIN_FR)].itertuples()])
+    mu, se = np.nanmean(R, 0), np.nanstd(R, 0) / np.sqrt(len(R))
+    ax.fill_between(LAG * 1e3, mu - 1.96 * se, mu + 1.96 * se, color=COL[a], alpha=.3)
+    ax.plot(LAG * 1e3, mu, "o-", color=COL[a], lw=2)
+    ax.set_title(f"{LBL[a]}  (n = {len(R)} neurons)", loc="left"); ax.set_ylabel("ρ")
+axes[-1].set_xlabel("Lag (ms)"); fig.suptitle("Mean baseline autocorrelation, top = superficial", fontsize=15)
+plt.tight_layout(); plt.show()
+=====[14] markdown (191 chars)
+## 4 · Statistics with the mouse as the unit of observation (Stages 5–6)
+
+**Step 1: check the assumptions.** Is τ normally distributed? Q–Q plots of per-neuron τ and of the per-mouse medians.
+=====[15] code (663 chars)
+fig, ax = plt.subplots(2, 3, figsize=(18, 9))
+for i, a in enumerate(AREAS):
+    t = units.loc[units.area == a, "tau_ms"].dropna()
+    ax[0, i].hist(t, bins=30, color=COL[a])
+    ax[0, i].axvline(t.mea
+=====[16] markdown (225 chars)
+*τ per neuron is right-skewed and clearly not normal, so we use **medians** and **rank-based tests**.
+Neurons are also nested in mice, so we collapse them to **one median τ per mouse × area** (cells w
+=====[17] code (1069 chars)
+# Mouse × area matrix of median τ (xarray keeps the two dimensions explicit)
+def mouse_matrix(units):
+    g = units.dropna(subset=["tau_ms"]).groupby(["mouse", "area"]).tau_ms
+    med = g.median().whe
+=====[18] markdown (606 chars)
+**Step 2: tests (N = mice, paired, non-parametric).**
+* **Friedman test:** do the three areas differ? This is a repeated-measures rank test, and each mouse is one block.
+* **Wilcoxon signed-rank:** Area 3 vs Area 1 and Area 3 vs Area 2, with a Holm correction.
+* **Hierarchical bootstrap for CIs:** resample **mice**, then neurons within each mouse. Recompute every mouse × area median,
+  then take the median across mice. The same mouse draw is used for all areas, which keeps the pairing.
+  Step 2 of the requested scheme (resample sessions) does nothing here, because each mouse has exactly one session.
+=====[19] code (784 chars)
+chi2, p_fried = stats.friedmanchisquare(*[paired.sel(area=a).values for a in AREAS])
+pw = []
+for a in [1, 2]:
+    x, y = paired.sel(area=3).values, paired.sel(area=a).values
+    pw.append(dict(contrast=f"Area 3 vs Area {a}", median_diff_ms=np.median(x - y),
+                   mice_A3_shorter=f"{(x < y).sum()}/{len(x)}", p_raw=stats.wilcoxon(x, y).pvalue))
+pw = pd.DataFrame(pw)
+order = pw.p_raw.argsort().values                                       # Holm step-down correction
+pw.loc[order, "p_holm"] = np.minimum(1, np.maximum.accumulate(pw.p_raw.values[order] * (len(pw) - np.arange(len(pw)))))
+print(f"Friedman (N = {paired.sizes['mouse']} mice): χ² = {chi2:.2f}, p = {p_fried:.1e}")
+pw.round(1).assign(p_raw=pw.p_raw.map("{:.1e}".format), p_holm=pw.p_holm.map("{:.1e}".format))
+=====[20] code (1453 chars)
+def hier_boot(units, n=N_BOOT, seed=0):
+    # Level 1: mice with replacement. Level 2: neurons within mouse (per area) with replacement.
+    # Statistic: median over resampled mice of the per-mouse median τ (the mouse is the observation).
+    r = np.random.default_rng(seed)
+    v = units.dropna(subset=["tau_ms"])
+    tree = {m: {a: g.tau_ms.values for a, g in gm.groupby("area")} for m, gm in v.groupby("mouse")}
+    mice = list(tree)
+    out = np.full((n, len(AREAS)), np.nan)
+    for i in range(n):
+        draw = r.choice(mice, len(mice))
+        for j, a in enumerate(AREAS):
+            meds = [np.median(x[r.integers(0, len(x), len(x))]) for m in draw
+                    if len(x := tree[m].get(a, [])) >= MIN_UNITS]
+            out[i, j] = np.median(meds)
+    return xr.DataArray(out, dims=("boot", "area"), coords={"area": AREAS})
+
+BOOT = hier_boot(units)
+res = pd.DataFrame({
+    "N mice": M.count("mouse").values,
+    "N neurons": units.dropna(subset=["tau_ms"]).groupby("area").size().values,
+    "Median τ (ms)": M.median("mouse").values,
+    "95% CI low": BOOT.quantile(0.025, "boot").values,
+    "95% CI high": BOOT.quantile(0.975, "boot").values}, index=[LBL[a] for a in AREAS]).round(1)
+for a in [1, 2]:
+    dlt = BOOT.sel(area=3) - BOOT.sel(area=a)
+    print(f"Δ median τ (Area 3 − Area {a}): 95% CI [{float(dlt.quantile(.025)):.1f}, {float(dlt.quantile(.975)):.1f}] ms,"
+          f"  P(Δ ≥ 0) = {float((dlt >= 0).mean()):.3f}")
+res
+=====[21] code (899 chars)
+# Final figure: one line per mouse (paired), median across mice ± hierarchical-bootstrap 95% CI
+fig, ax = plt.subplots(figsize=(10, 6.5))
+for m in M.mouse.values:
+    ax.plot(M.sel(mouse=m).values, [3, 2, 1], "-", color="grey", alpha=.35, lw=1.2)
+for a in AREAS:
+    ax.scatter(M.sel(area=a), np.full(len(MICE), 4 - a), s=45, color=COL[a], alpha=.7, zorder=3)
+    lo, hi = res.loc[LBL[a], ["95% CI low", "95% CI high"]]
+    med = res.loc[LBL[a], "Median τ (ms)"]
+    ax.errorbar(med, 4 - a, xerr=[[med - lo], [hi - med]], fmt="D", color="k", ms=13, capsize=9, lw=3.5, zorder=4)
+ax.set_yticks([3, 2, 1], [f"{LBL[a].replace(' (', chr(10) + '(')}\nN = {int(res.loc[LBL[a], 'N mice'])} mice" for a in AREAS])
+ax.set(xlabel="Intrinsic timescale τ (ms)",
+       title=f"Median τ per mouse (lines = same mouse)\nFriedman p = {p_fried:.1e}, ◆ = median ± 95 % hierarchical CI")
+plt.tight_layout(); plt.show()
+=====[22] markdown (131 chars)
+## 5 · Robustness, final answer & caveats
+Each setting re-runs the whole pipeline. Every result is reported at the **mouse level**.
+=====[23] code (1102 chars)
+def summarize(u, min_fr):
+    u = u.copy(); u.loc[u.fr < min_fr, "tau_ms"] = np.nan
+    Mx = mouse_matrix(u); P = Mx.dropna("mouse", how="any")
+    p = stats.friedmanchisquare(*[P.sel(area=a).values for a in AREAS]).pvalue if P.sizes["mouse"] > 2 else np.nan
+    med = Mx.median("mouse").values
+    return dict(**{f"A{a} τ": med[i] for i, a in enumerate(AREAS)}, shortest=f"Area {AREAS[int(np.nanargmin(med))]}",
+                N_paired=P.sizes["mouse"], friedman_p=p,
+                p_A3_vs_A1=stats.wilcoxon(P.sel(area=3), P.sel(area=1)).pvalue,
+                p_A3_vs_A2=stats.wilcoxon(P.sel(area=3), P.sel(area=2)).pvalue)
+
+rob = []
+for w, b in [(0.5, 0.01), (0.5, 0.025), (1.0, 0.025), (1.0, 0.05), (1.5, 0.05)]:
+    u = units_raw if (w, b) == (WINDOW, BIN) else run(w, b)[0]
+    for f in ([1, 2, 5] if (w, b) == (WINDOW, BIN) else [MIN_FR]):
+        rob.append(dict(window_s=w, bin_ms=int(b * 1e3), max_lag_ms=int((w - b) * 1e3), min_fr_Hz=f, **summarize(u, f)))
+rob = pd.DataFrame(rob).round(1)
+for c in ["friedman_p", "p_A3_vs_A1", "p_A3_vs_A2"]:
+    rob[c] = rob[c].map("{:.1e}".format)
+rob
+=====[24] markdown (1079 chars)
+## 6 · Additional checks
+Four checks of whether "Area 3 has the shortest τ" could be an artefact. Every check ends in the same mouse-level statistics
+as §4: one median τ per mouse × area (≥ 3 fitted n
+=====[25] code (2052 chars)
+from scipy.ndimage import uniform_filter1d, gaussian_filter1d
+from scipy.signal import correlate, correlation_lags
+
+RES_DIR = Path("resultFiles"); RES_DIR.mkdir(exist_ok=True)
+
+
+def holm(p):
+    p = np.asarray(p, float); o = np.argsort(p); n = len(p)
+    adj = np.empty(n); adj[o] = np.minimum(1, np.maximum.accumulate(p[o] * (n - np.arange(n))))
+    return adj
+
+
+def mouse_mat(u, min_units=MIN_UNITS, col="tau_ms"):
+    g = u.dropna(subset=[col]).groupby(["mouse", "area"])[col]
+    med = g.median().where(g.size() >= min_units).dropna()
+    return xr.DataArray.from_series(med).reindex(mouse=MICE, area=AREAS)
+
+
+def check_row(name, u, min_units=MIN_UNITS, col="tau_ms"):
+    # Mouse-level summary: median over mice per area, Friedman (mice with all areas), shortest area vs others (Wilcoxon, Holm).
+    Mx = mouse_mat(u, min_units, col); P = Mx.dropna("mouse", how="any")
+    med = Mx.median("mouse").values
+    top = AREAS[int(np.nanargmin(med))]
+    row = dict(check=name, **{f"A{a}_tau": med[i] for i, a in enumerate(AREAS)},
+               **{f"N_A{a}": int(Mx.sel(area=a).count()) for a in AREAS}, shortest=f"Area {top}", N_paired=P.sizes["mouse"])
+    others = [a for a in AREAS if a != top]
+    if P.sizes["mouse"] >= 5:
+        row["friedman_p"] = stats.friedmanchisquare(*[P.sel(area=a).values for a in AREAS]).pvalue
+        x = P.sel(area=top).values
+        pr = [stats.wilcoxon(x, P.sel(area=a).values).pvalue for a in others]
+        for a, p_, ph in zip(others, pr, holm(pr)):
+            row[f"top_vs_A{a}_p_holm"] = ph
+            row[f"top_vs_A{a}_shorter"] = f"{int((x < P.sel(area=a).values).sum())}/{len(x)}"
+    return row
+
+
+def fmt_table(rows):
+    t = pd.DataFrame(rows).set_index("check")
+    for c in t.columns:
+        if c.endswith("_p") or c.endswith("_p_holm"):
+            t[c] = t[c].map(lambda v: "" if pd.isna(v) else f"{v:.1e}")
+        elif c.endswith("_tau"):
+            t[c] = t[c].round(1)
+    return t.fillna("")
+
+
+CHECKS = [check_row("main: 1 s, 50 ms bins, FR >= 2 Hz, >= 3 units", units)]
+fmt_table(CHECKS)

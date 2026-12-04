@@ -1,0 +1,218 @@
+Q6 SM v2 - directed connectivity: Granger causality (GC) over all cross-area LFP channel pairs + spike jPECC lag asymmetry
+LFP corrected for the 12-channel sampling-time sawtooth within each area (fitted per mouse and area, all channels shifted relative to the area's mean delay, i.e. each area keeps its mean timing; a delay between areas is NOT corrected)
+N mice = 14 (QC-passed; excluded [2, 10, 14, 15]); trials = correct, majority side, stim->end <= 5 s; 250 Hz; ERP removed; VAR order 10 (40 ms), Yule-Walker; per mouse = median over channel pairs
+reference: raw vs local (minus median channel of the area); stats: median + bootstrap CI over mice, Friedman + Wilcoxon (Holm)
+
+--- GC magnitude, raw ---
+           median  CI low  CI high  # mice top
+direction                                     
+1->2        0.0359  0.0281   0.0616           0
+2->1        0.1179  0.0820   0.1364          11
+1->3        0.0180  0.0165   0.0240           0
+3->1        0.0223  0.0191   0.0301           1
+2->3        0.0644  0.0507   0.0735           2
+3->2        0.0199  0.0145   0.0266           0
+Friedman p = 3.50e-07
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+2->1 vs 1->2            13/14      0.000244  0.001221
+2->1 vs 1->3            13/14      0.000366  0.001465
+2->1 vs 3->1            12/14      0.000610  0.001465
+2->1 vs 2->3            12/14      0.001221  0.001465
+2->1 vs 3->2            13/14      0.000366  0.001465
+
+--- net GC, raw, forward ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2  -0.054598 -0.084180 -0.025247     1/14      0.000244  0.000732
+1->3  -0.002199 -0.009261  0.001405     4/14      0.193726  0.193726
+2->3   0.037965  0.029329  0.044674    13/14      0.000244  0.000732
+
+--- net GC, raw, reversal-corrected ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2   0.024826  0.006763  0.037406    11/14      0.005249  0.005249
+1->3   0.030617  0.024112  0.036652    13/14      0.000244  0.000732
+2->3   0.077107  0.050343  0.092126    13/14      0.000244  0.000732
+
+--- GC magnitude, local ---
+           median  CI low  CI high  # mice top
+direction                                     
+1->2        0.0072  0.0036   0.0135           1
+2->1        0.0058  0.0022   0.0161           4
+1->3        0.0159  0.0110   0.0180           7
+3->1        0.0090  0.0081   0.0135           1
+2->3        0.0049  0.0038   0.0053           0
+3->2        0.0037  0.0028   0.0051           1
+Friedman p = 3.73e-04
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1->3 vs 1->2            10/14      0.016602  0.033203
+1->3 vs 2->1             9/14      0.153076  0.153076
+1->3 vs 3->1            13/14      0.000244  0.001221
+1->3 vs 2->3            13/14      0.000244  0.001221
+1->3 vs 3->2            13/14      0.000244  0.001221
+
+--- net GC, local, forward ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2   0.000016 -0.000439  0.001029     7/14      0.951538  0.951538
+1->3   0.001811  0.000895  0.004238    13/14      0.000244  0.000732
+2->3   0.000477 -0.000002  0.001183    10/14      0.020264  0.040527
+
+--- net GC, local, reversal-corrected ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2   0.001148 -0.000375  0.002132     9/14      0.216553  0.216553
+1->3   0.014236  0.008937  0.017651    14/14      0.000122  0.000366
+2->3   0.002665  0.001392  0.003151    14/14      0.000122  0.000366
+
+--- offset-class consistency (median over mice) ---
+           share of 12x12 classes with the sign of the overall net flow  most negative class  most positive class
+raw   1<->2                                                         0.587               -0.155                0.226
+      1<->3                                                         0.931               -0.019                0.081
+      2<->3                                                         1.000                0.014                0.133
+local 1<->2                                                         0.646               -0.022                0.022
+      1<->3                                                         0.920               -0.004                0.042
+      2<->3                                                         0.924               -0.002                0.007
+
+--- spikes: jPECC asymmetry 10-100 ms ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2  -0.017302 -0.031959  0.007250     5/14      0.090576  0.235474
+1->3  -0.000693 -0.018770  0.005917     7/14      0.463135  0.463135
+2->3   0.011644 -0.004945  0.044946    10/14      0.078491  0.235474
+
+--- summary of variants ---
+                                                    n mice  1->2 median 1->2 mice>0  1->2 p (Holm)  1->3 median 1->3 mice>0  1->3 p (Holm)  2->3 median 2->3 mice>0  2->3 p (Holm)
+variant                                                                                                                                                                  
+LFP raw: net GC, forward                                14   -0.054598       1/14      0.000732   -0.002199       4/14      0.193726    0.037965      13/14      0.000732
+LFP raw: net GC, reversal-corrected (MAIN)              14    0.024826      11/14      0.005249    0.030617      13/14      0.000732    0.077107      13/14      0.000732
+LFP raw: net GC, reversal-corrected, ALL 18 mice        18    0.024826      14/18      0.002335    0.027762      15/18      0.000214    0.068549      17/18      0.000046
+LFP local: net GC, forward                              14    0.000016       7/14      0.951538    0.001811      13/14      0.000732    0.000477      10/14      0.040527
+LFP local: net GC, reversal-corrected (MAIN)            14    0.001148       9/14      0.216553    0.014236      14/14      0.000366    0.002665      14/14      0.000366
+LFP local: net GC, reversal-corrected, ALL 18 mice      18    0.001148      11/18      0.303795    0.012974      18/18      0.000023    0.002262      16/18      0.000107
+spikes: jPECC asymmetry 10-100 ms (MAIN)                14   -0.017302       5/14      0.235474   -0.000693       7/14      0.463135    0.011644      10/14      0.235474
+spikes: jPECC asymmetry 10-50 ms                        14   -0.015798       4/14      0.181152   -0.006503       4/14      0.181152    0.012904      11/14      0.148315
+spikes: jPECC asymmetry 20-200 ms                       14   -0.032320       4/14      0.060791   -0.007435       3/14      0.060791    0.013165      10/14      0.067627
+spikes: jPECC asymmetry 10-100 ms, ALL 18 mice          18   -0.015453       7/18      0.216766    0.001574      10/18      0.831726    0.019638      13/18      0.091095
+
+--- questionnaire options ---
+            GC raw: median [95% CI] GC local: median [95% CI]                net GC raw (rev.-corr.)             net GC local (rev.-corr.)                       jPECC asymmetry
+Area 1 => 2  0.0359 [0.0281, 0.0616]   0.0072 [0.0036, 0.0135]  +0.0248 (11/14 mice > 0, p = 5.2e-03)  +0.0011 (9/14 mice > 0, p = 2.2e-01)  -0.0173 (5/14 mice > 0, p = 2.4e-01)
+Area 3 => 2  0.0199 [0.0145, 0.0266]   0.0037 [0.0028, 0.0051]   -0.0771 (1/14 mice > 0, p = 7.3e-04)  -0.0027 (0/14 mice > 0, p = 3.7e-04)  -0.0116 (4/14 mice > 0, p = 2.4e-01)
+Area 3 => 1  0.0223 [0.0191, 0.0301]   0.0090 [0.0081, 0.0135]   -0.0306 (1/14 mice > 0, p = 7.3e-04)  -0.0142 (0/14 mice > 0, p = 3.7e-04)  +0.0007 (7/14 mice > 0, p = 4.6e-01)
+
+--- per-animal QC ---
+                     1                                    2                                    3                    
+      adjacent r (raw) periodicity (local) adjacent r (raw) periodicity (local) adjacent r (raw) periodicity (local)
+mouse                                                                                                               
+1                0.958              -0.071            0.994               0.027            0.991              -0.174
+2                0.467               0.221            0.647               0.196            0.771               0.044
+3                0.957              -0.065            0.995              -0.168            0.989              -0.086
+4                0.958              -0.168            0.993              -0.067            0.991              -0.158
+5                0.969              -0.108            0.995              -0.201            0.994              -0.159
+6                0.906              -0.223            0.996              -0.212            0.995              -0.137
+7                0.979               0.015            0.996              -0.017            0.988              -0.153
+8                0.965               0.033            0.996              -0.078            0.989              -0.133
+9                0.929              -0.077            0.996              -0.058            0.988              -0.066
+10               0.967               0.399            0.995               0.647            0.990               0.002
+11               0.957              -0.233            0.996              -0.159            0.991              -0.067
+12               0.928               0.198            0.981               0.151            0.986              -0.061
+13               0.729              -0.076            0.956              -0.140            0.983              -0.053
+14               0.932               0.587            0.994               0.739            0.986              -0.145
+15               0.962                 NaN            0.993               1.210            0.985               0.103
+16               0.920              -0.033            0.978              -0.134            0.986              -0.183
+17               0.899              -0.223            0.981              -0.212            0.991              -0.113
+18               0.900                 NaN            0.992              -0.110            0.996              -0.032
+
+--- sampling-time fit per mouse and area (step per channel in us, reset, R2, mean shift of the area in us) ---
+              1                                   2                                   3                           
+        step_us reset     R2 mean_shift_us  step_us reset     R2 mean_shift_us  step_us reset     R2 mean_shift_us
+mouse                                                                                                             
+1       367.701   3.0  0.950      2127.415   21.255   1.0  0.942       121.576  129.773  10.0  0.919       726.178
+2      1478.912   8.0  0.755      8084.717  302.206   4.0  0.125      1712.498  200.037   5.0  0.488      1135.096
+3       258.845   5.0  0.839      1486.270   53.186   6.0  0.981       324.433  119.549   5.0  0.882       656.248
+4       283.308   6.0  0.989      1639.140   41.502   0.0  0.966       228.264  143.338   1.0  0.903       775.712
+5       243.442   8.0  0.989      1325.409   50.303   8.0  0.991       301.817  138.714   4.0  0.958       758.304
+6       120.022   1.0  0.280       625.829  115.967   8.0  0.988       695.799  138.582   4.0  0.943       797.690
+7       210.147   6.0  0.986      1239.870   62.308  10.0  0.999       371.014  101.832   4.0  0.765       574.622
+8       227.477   8.0  0.987      1251.124   66.124  11.0  0.998       374.071  129.205   5.0  0.880       728.245
+9       307.911  10.0  0.987      1631.929   61.053   3.0  0.997       390.739  123.853   0.0  0.876       644.034
+10      260.761   9.0  0.978      1396.934   64.621   8.0  0.990       387.729  132.096   5.0  0.945       730.929
+11      364.937   7.0  0.974      2153.128   39.135   4.0  0.953       230.898  141.632  11.0  0.912       744.391
+12      238.127   3.0  0.825      1292.687   71.756   6.0  0.994       425.408  134.651   1.0  0.919       701.436
+13      290.137   4.0  0.997      1730.074   41.682  11.0  0.983       239.218  130.216  10.0  0.926       716.188
+14      181.047   8.0  0.990      1022.384   83.405   2.0  0.991       480.675  144.391   9.0  0.824       794.150
+15      240.939   8.0  0.996      1469.728   70.212   2.0  0.998       404.641  147.840   3.0  0.929       844.247
+16      257.826  11.0  0.480      1458.559   51.172  10.0  0.376       275.308  180.942   8.0  0.721      1037.399
+17      424.518   9.0  0.971      2269.537  118.677   8.0  0.997       712.065  146.169   4.0  0.899       799.264
+18      204.802  10.0  0.990      1126.411   58.934   1.0  0.978       332.899  140.121   1.0  0.963       791.494
+
+=== UNCORRECTED (gc_cache/, q6_directed_functional_connectivity_SM) vs CORRECTED (this notebook, mean timing of each area kept, gc_cache_tshift_meanpres/) vs CORRECTED, SLOT 0 (control, gc_cache_tshift_slot0/), same 14 mice ===
+
+--- GC magnitude: top direction and median per direction ---
+                             top  # mice top    Friedman p  max p (Holm), top vs others       1->2       2->1       1->3       3->1       2->3       3->2
+reference version                                                                                                                                  
+raw       uncorrected        2->1          10  2.293545e-06                     0.005249  0.045105  0.120998  0.024508  0.026306  0.068558  0.024353
+          corrected          2->1          11  3.498743e-07                     0.001465  0.035939  0.117945  0.017951  0.022309  0.064424  0.019941
+          corrected, slot 0  1->2           9  7.852512e-06                     0.010742  0.080782  0.049773  0.034661  0.019605  0.045028  0.022605
+local     uncorrected        1->3          11  4.663682e-06                     0.002319  0.007051  0.006163  0.022288  0.011685  0.006205  0.004558
+          corrected          1->3           7  3.726047e-04                     0.153076  0.007235  0.005770  0.015873  0.008984  0.004879  0.003667
+          corrected, slot 0  1->3           8  1.617730e-05                     0.216553  0.012346  0.004805  0.018319  0.008624  0.004480  0.003857
+
+--- net flow per pair (median, mice > 0, p Holm) ---
+                                                1->2 median 1->2 mice>0  1->2 p (Holm)  1->3 median 1->3 mice>0  1->3 p (Holm)  2->3 median 2->3 mice>0  2->3 p (Holm)
+reference net flow           version                                                                                                                         
+raw       forward            uncorrected         -0.044782       2/14      0.001221   -0.000309       7/14      0.807739    0.038007      13/14      0.001099
+                             corrected           -0.054598       1/14      0.000732   -0.002199       4/14      0.193726    0.037965      13/14      0.000732
+                             corrected, slot 0    0.019969      11/14      0.003662    0.016052      13/14      0.003662    0.016234      12/14      0.003662
+          reversal-corrected uncorrected          0.009868       9/14      0.153076    0.027873      13/14      0.000732    0.086921      13/14      0.000732
+                             corrected            0.024826      11/14      0.005249    0.030617      13/14      0.000732    0.077107      13/14      0.000732
+                             corrected, slot 0    0.197330      13/14      0.000732    0.086249      13/14      0.000732    0.028375      12/14      0.001221
+local     forward            uncorrected         -0.000311       6/14      0.669800    0.005537      14/14      0.000366    0.001102      13/14      0.000732
+                             corrected            0.000016       7/14      0.951538    0.001811      13/14      0.000732    0.000477      10/14      0.040527
+                             corrected, slot 0    0.002815      13/14      0.001221    0.005024      14/14      0.000366    0.000227       8/14      0.357544
+          reversal-corrected uncorrected          0.000086       7/14      0.625732    0.013544      14/14      0.000366    0.003420      14/14      0.000366
+                             corrected            0.001148       9/14      0.216553    0.014236      14/14      0.000366    0.002665      14/14      0.000366
+                             corrected, slot 0    0.007052      14/14      0.000366    0.019721      14/14      0.000366    0.001349      13/14      0.000366
+
+--- within-area net-GC profile (amplitude, 12-channel periodicity; median over mice) ---
+                amplitude uncorrected  amplitude corrected  amplitude corrected, slot 0 mice amplitude smaller  p amplitude  lag-12 r uncorrected  lag-6 r uncorrected  lag-12 r corrected  lag-6 r corrected  lag-12 r corrected, slot 0  lag-6 r corrected, slot 0  n mice (lag r)  p lag-12 r
+reference area                                                                                                                                                                                                                                                                                  
+raw       1                  0.018165             0.025893                     0.025956                   5/14     0.193726              0.676498            -0.771685            0.776685          -0.693123                    0.778517                  -0.700479              13    0.735352
+          2                  0.021903             0.013310                     0.013395                  12/14     0.001709              0.585753            -0.703006           -0.076465          -0.593224                   -0.070371                  -0.596172              13    0.000732
+          3                  0.031807             0.026581                     0.026652                  14/14     0.000122              0.436713            -0.707053           -0.391635          -0.508046                   -0.375024                  -0.506945              14    0.000122
+local     1                  0.034531             0.029778                     0.029750                   9/14     0.118896              0.247943            -0.573108            0.517960          -0.727921                    0.529916                  -0.726579              13    0.021484
+          2                  0.032318             0.028712                     0.028618                  10/14     0.241211              0.253086            -0.610202           -0.320527          -0.506620                   -0.320927                  -0.506455              13    0.006104
+          3                  0.034573             0.029003                     0.029918                  10/14     0.010742             -0.255874            -0.509005           -0.636303          -0.375918                   -0.637518                  -0.378445              14    0.000854
+
+--- offset-class consistency (median over mice) ---
+                             share of 12x12 classes with the sign of the overall net flow  most negative class  most positive class
+raw   1<->2 uncorrected                                                               0.545               -0.332                0.410
+          corrected                                                                 0.587               -0.155                0.226
+          corrected, slot 0                                                         0.986               -0.008                0.400
+      1<->3 uncorrected                                                               0.715               -0.076                0.210
+          corrected                                                                 0.931               -0.019                0.081
+          corrected, slot 0                                                         1.000                0.023                0.150
+      2<->3 uncorrected                                                               0.764               -0.086                0.254
+          corrected                                                                 1.000                0.014                0.133
+          corrected, slot 0                                                         0.753               -0.042                0.078
+local 1<->2 uncorrected                                                               0.667               -0.017                0.011
+          corrected                                                                 0.646               -0.022                0.022
+          corrected, slot 0                                                         0.910               -0.003                0.062
+      1<->3 uncorrected                                                               0.941               -0.006                0.052
+          corrected                                                                 0.920               -0.004                0.042
+          corrected, slot 0                                                         1.000                0.001                0.054
+      2<->3 uncorrected                                                               0.878               -0.003                0.013
+          corrected                                                                 0.924               -0.002                0.007
+          corrected, slot 0                                                         0.795               -0.003                0.007
+
+--- stripe index of the forward net-GC matrices (median over mice) ---
+           uncorrected, period 12  corrected, period 12  corrected, slot 0, period 12  uncorrected, period 11  corrected, period 11  corrected, slot 0, period 11
+raw   1<->2                   0.964                 0.777                         0.615                   0.726                 0.638                         0.469
+      1<->3                   0.501                 0.137                         0.112                   0.323                 0.113                         0.102
+      2<->3                   0.517                 0.209                         0.165                   0.264                 0.124                         0.088
+local 1<->2                   0.147                 0.297                         0.359                   0.210                 0.225                         0.268
+      1<->3                   0.097                 0.157                         0.154                   0.109                 0.112                         0.102
+      2<->3                   0.091                 0.108                         0.106                   0.175                 0.103                         0.105
