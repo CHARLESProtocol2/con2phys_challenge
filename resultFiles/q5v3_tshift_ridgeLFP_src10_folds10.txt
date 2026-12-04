@@ -1,0 +1,151 @@
+Q5 v3 - undirected connectivity as cross-area LFP prediction (ridge regression), LFP corrected for the 12-channel sampling-time sawtooth
+N mice = 14 (QC-passed; excluded [2, 10, 14, 15]: noisy or 12-channel periodic artefact); trials = correct, majority side, stim->end <= 5 s; 250 Hz; ERP removed; 10 evenly spaced source channels; 10-fold CV over contiguous trial blocks
+reference: raw vs local (minus median channel of the area)
+
+trials per mouse: m1=149, m2=395, m3=205, m4=257, m5=142, m6=180, m7=158, m8=225, m9=235, m10=282, m11=264, m12=84, m13=230, m14=229, m15=195, m16=237, m17=438, m18=256
+
+--- correlation mean r^2, raw ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.3643  0.2771   0.4527           9
+1-3   0.2035  0.1469   0.2318           2
+2-3   0.2916  0.2639   0.3292           3
+Friedman p = 3.54e-03
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-2 vs 1-3            12/14      0.000854  0.001709
+1-2 vs 2-3             9/14      0.104004  0.104004
+
+--- ridge R^2 (undirected), raw ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.5159  0.4371   0.5711           6
+1-3   0.4792  0.4431   0.5670           5
+2-3   0.5489  0.5150   0.5892           3
+Friedman p = 6.07e-01
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+2-3 vs 1-2             8/14      0.357544  0.715088
+2-3 vs 1-3             8/14      0.426270  0.715088
+
+trial-shuffle R^2 range: -0.0007 to 0.0004
+share of full R^2 with rank 1, median (raw):
+pair
+1-2    0.972
+1-3    0.940
+2-3    0.988
+
+--- correlation mean r^2, local ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.0264  0.0178   0.0381           3
+1-3   0.0443  0.0334   0.0622           9
+2-3   0.0133  0.0075   0.0218           2
+Friedman p = 5.44e-03
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-3 vs 1-2            10/14      0.020264  0.020264
+1-3 vs 2-3            12/14      0.008545  0.017090
+
+--- ridge R^2 (undirected), local ---
+      median  CI low  CI high  # mice top
+pair                                     
+1-2   0.1392  0.0966   0.1743           2
+1-3   0.2527  0.2077   0.2736          11
+2-3   0.1020  0.0785   0.1211           1
+Friedman p = 1.76e-04
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1-3 vs 1-2            12/14      0.010742  0.010742
+1-3 vs 2-3            13/14      0.002319  0.004639
+
+trial-shuffle R^2 range: -0.0010 to 0.0001
+share of full R^2 with rank 1, median (local):
+pair
+1-2    0.791
+1-3    0.835
+2-3    0.849
+
+--- summary of variants ---
+                                                            n mice       1-2       1-3       2-3  top  # mice top  Friedman p top vs others, p (Holm)
+variant                                                                                                                                              
+raw: correlation (mean r?)                                      14  0.364289  0.203501  0.291620  1-2           9    0.003543       1.7e-03 / 1.0e-01
+raw: correlation (mean r?), ALL 18 mice                         18  0.359231  0.185508  0.297639  1-2          11    0.000227       2.9e-04 / 1.8e-01
+raw: ridge R?, 10 source channels (MAIN)                        14  0.515939  0.479245  0.548899  2-3           3    0.606531       7.2e-01 / 7.2e-01
+raw: ridge R?, all source channels                              14  0.558773  0.516602  0.557203  1-2           6    0.606531       1.0e+00 / 7.2e-01
+raw: ridge R?, 10 source channels, ALL 18 mice                  18  0.548270  0.497682  0.570274  2-3           6    0.114559       2.2e-01 / 2.2e-01
+raw: ridge R?, rank 1 only                                      14  0.497426  0.462081  0.544062  2-3           6    0.109232       9.9e-02 / 1.2e-01
+local: correlation (mean r?)                                    14  0.026373  0.044320  0.013295  1-3           9    0.005438       2.0e-02 / 1.7e-02
+local: correlation (mean r?), ALL 18 mice                       18  0.033814  0.041221  0.017146  1-3           9    0.002345       9.0e-01 / 3.6e-02
+local: ridge R?, 10 source channels (MAIN)                      14  0.139210  0.252675  0.102011  1-3          11    0.000176       1.1e-02 / 4.6e-03
+local: ridge R?, all source channels                            14  0.157613  0.297138  0.132251  1-3          11    0.000360       1.7e-03 / 1.7e-03
+local: ridge R?, 10 source channels, ALL 18 mice                18  0.149083  0.264271  0.115627  1-3          11    0.000172       7.0e-01 / 3.9e-03
+local: ridge R?, rank 1 only                                    14  0.096301  0.196565  0.090469  1-3          10    0.005438       1.0e-02 / 1.0e-02
+spikes: noise correlation (MAIN)                                14  0.088898  0.080418  0.031770  1-2           7    0.004714       5.4e-01 / 2.4e-03
+spikes: noise correlation, ALL 18 mice                          18  0.095638  0.051623  0.029558  1-2          10    0.000269       2.0e-01 / 1.5e-04
+spikes: noise correlation, slow drifts removed                  14  0.020566  0.005408  0.005785  1-2          11    0.024373       1.0e-02 / 2.5e-02
+spikes: noise correlation, 90th percentile                      14  0.337211  0.344847  0.360168  2-3           5    0.931063       1.0e+00 / 1.0e+00
+spikes: noise correlation, 90th percentile, drifts removed      14  0.167395  0.137488  0.149576  1-2           6    0.257395       1.8e-01 / 9.0e-01
+spikes: noise correlation, 75th percentile                      14  0.208555  0.200946  0.190689  1-2           7    0.395118       6.3e-01 / 5.4e-01
+spikes: jPECC zero lag, 4 PCs (MAIN)                            14  0.222606  0.121024  0.167072  1-2           7    0.109232       7.1e-02 / 3.9e-01
+spikes: jPECC zero lag, 4 PCs, ALL 18 mice                      18  0.211314  0.108272  0.156012  1-2           9    0.091732       5.4e-02 / 3.5e-01
+spikes: jPECC zero lag, 10 PCs                                  14  0.237000  0.153027  0.197986  1-2           8    0.046355       5.9e-02 / 3.3e-01
+spikes: jPECC |lag| <= 50 ms, 4 PCs                             14  0.199999  0.112265  0.154761  1-2           7    0.109232       1.2e-01 / 4.6e-01
+spikes: jPECC at best lag (|lag| <= 200 ms), 4 PCs              14  0.222606  0.140768  0.198820  1-2           7    0.318907       4.1e-02 / 5.4e-01
+spikes: jPECC at best lag, 4 PCs, ALL 18 mice                   18  0.212462  0.139160  0.175549  1-2           9    0.411112       4.7e-02 / 5.5e-01
+
+--- per-animal QC ---
+                     1                                    2                                    3                    
+      adjacent r (raw) periodicity (local) adjacent r (raw) periodicity (local) adjacent r (raw) periodicity (local)
+mouse                                                                                                               
+1                0.958              -0.071            0.994               0.027            0.991              -0.174
+2                0.467               0.221            0.647               0.196            0.771               0.044
+3                0.957              -0.065            0.995              -0.168            0.989              -0.086
+4                0.958              -0.168            0.993              -0.067            0.991              -0.158
+5                0.969              -0.108            0.995              -0.201            0.994              -0.159
+6                0.906              -0.223            0.996              -0.212            0.995              -0.137
+7                0.979               0.015            0.996              -0.017            0.988              -0.153
+8                0.965               0.033            0.996              -0.078            0.989              -0.133
+9                0.929              -0.077            0.996              -0.058            0.988              -0.066
+10               0.967               0.399            0.995               0.647            0.990               0.002
+11               0.957              -0.233            0.996              -0.159            0.991              -0.067
+12               0.928               0.198            0.981               0.151            0.986              -0.061
+13               0.729              -0.076            0.956              -0.140            0.983              -0.053
+14               0.932               0.587            0.994               0.739            0.986              -0.145
+15               0.962                 NaN            0.993               1.210            0.985               0.103
+16               0.920              -0.033            0.978              -0.134            0.986              -0.183
+17               0.899              -0.223            0.981              -0.212            0.991              -0.113
+18               0.900                 NaN            0.992              -0.110            0.996              -0.032
+
+--- sampling-time fit (step per channel in us, R2), per mouse and area ---
+             1             2             3      
+       step_us    R2 step_us    R2 step_us    R2
+mouse                                           
+1       367.70  0.95   21.25  0.94  129.77  0.92
+2      1478.91  0.76  302.21  0.12  200.04  0.49
+3       258.84  0.84   53.19  0.98  119.55  0.88
+4       283.31  0.99   41.50  0.97  143.34  0.90
+5       243.44  0.99   50.30  0.99  138.71  0.96
+6       120.02  0.28  115.97  0.99  138.58  0.94
+7       210.15  0.99   62.31  1.00  101.83  0.77
+8       227.48  0.99   66.12  1.00  129.20  0.88
+9       307.91  0.99   61.05  1.00  123.85  0.88
+10      260.76  0.98   64.62  0.99  132.10  0.95
+11      364.94  0.97   39.14  0.95  141.63  0.91
+12      238.13  0.82   71.76  0.99  134.65  0.92
+13      290.14  1.00   41.68  0.98  130.22  0.93
+14      181.05  0.99   83.40  0.99  144.39  0.82
+15      240.94  1.00   70.21  1.00  147.84  0.93
+16      257.83  0.48   51.17  0.38  180.94  0.72
+17      424.52  0.97  118.68  1.00  146.17  0.90
+18      204.80  0.99   58.93  0.98  140.12  0.96
+
+--- v2 (uncorrected) vs v3 slot-0 control vs v3 (mean kept) ---
+                                                  n mice       1-2       1-3       2-3  top  # mice top  Friedman p top vs others, p (Holm)
+variant                                                                                                                                    
+raw: ridge R?, v2 (uncorrected)                       14  0.509817  0.481178  0.545622  2-3           4    0.525788       3.5e-01 / 5.4e-01
+local: ridge R?, v2 (uncorrected)                     14  0.093481  0.272953  0.094539  1-3          11    0.000360       2.3e-03 / 1.2e-03
+raw: ridge R?, v3 control (aligned to slot 0)         14  0.496019  0.473342  0.548864  2-3           6    0.135335       5.9e-02 / 3.0e-01
+local: ridge R?, v3 control (aligned to slot 0)       14  0.130198  0.249126  0.101299  1-3          11    0.000360       6.7e-03 / 4.6e-03
+raw: ridge R?, v3 (corrected, mean kept; MAIN)        14  0.515939  0.479245  0.548899  2-3           3    0.606531       7.2e-01 / 7.2e-01
+local: ridge R?, v3 (corrected, mean kept; MAIN)      14  0.139210  0.252675  0.102011  1-3          11    0.000176       1.1e-02 / 4.6e-03

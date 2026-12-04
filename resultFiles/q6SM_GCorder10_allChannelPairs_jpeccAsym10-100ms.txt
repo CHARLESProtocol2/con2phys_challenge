@@ -1,0 +1,126 @@
+Q6 SM - directed connectivity: Granger causality (GC) over all cross-area LFP channel pairs + spike jPECC lag asymmetry
+N mice = 14 (QC-passed; excluded [2, 10, 14, 15]); trials = correct, majority side, stim->end <= 5 s; 250 Hz; ERP removed; VAR order 10 (40 ms), Yule-Walker; per mouse = median over channel pairs
+reference: raw vs local (minus median channel of the area); stats: median + bootstrap CI over mice, Friedman + Wilcoxon (Holm)
+
+--- GC magnitude, raw ---
+           median  CI low  CI high  # mice top
+direction                                     
+1->2        0.0451  0.0296   0.0717           1
+2->1        0.1210  0.0678   0.1506          10
+1->3        0.0245  0.0225   0.0318           0
+3->1        0.0263  0.0228   0.0296           2
+2->3        0.0686  0.0548   0.0801           1
+3->2        0.0244  0.0166   0.0307           0
+Friedman p = 2.29e-06
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+2->1 vs 1->2            12/14      0.000610  0.002441
+2->1 vs 1->3            13/14      0.000366  0.001831
+2->1 vs 3->1            12/14      0.000610  0.002441
+2->1 vs 2->3            11/14      0.005249  0.005249
+2->1 vs 3->2            12/14      0.000610  0.002441
+
+--- net GC, raw, forward ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2  -0.044782 -0.097498 -0.016244     2/14      0.000610  0.001221
+1->3  -0.000309 -0.004911  0.003181     7/14      0.807739  0.807739
+2->3   0.038007  0.028068  0.042707    13/14      0.000366  0.001099
+
+--- net GC, raw, reversal-corrected ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2   0.009868 -0.008072  0.038980     9/14      0.153076  0.153076
+1->3   0.027873  0.019391  0.037609    13/14      0.000366  0.000732
+2->3   0.086921  0.059225  0.100624    13/14      0.000244  0.000732
+
+--- GC magnitude, local ---
+           median  CI low  CI high  # mice top
+direction                                     
+1->2        0.0071  0.0037   0.0148           0
+2->1        0.0062  0.0039   0.0152           2
+1->3        0.0223  0.0177   0.0249          11
+3->1        0.0117  0.0103   0.0158           0
+2->3        0.0062  0.0047   0.0073           0
+3->2        0.0046  0.0035   0.0063           1
+Friedman p = 4.66e-06
+           mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                         
+1->3 vs 1->2            13/14      0.000366  0.000977
+1->3 vs 2->1            12/14      0.002319  0.002319
+1->3 vs 3->1            14/14      0.000122  0.000610
+1->3 vs 2->3            13/14      0.000244  0.000977
+1->3 vs 3->2            13/14      0.000244  0.000977
+
+--- net GC, local, forward ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2  -0.000311 -0.000740  0.000713     6/14      0.669800  0.669800
+1->3   0.005537  0.003153  0.008447    14/14      0.000122  0.000366
+2->3   0.001102  0.000663  0.001773    13/14      0.000366  0.000732
+
+--- net GC, local, reversal-corrected ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2   0.000086 -0.000752  0.001357     7/14      0.625732  0.625732
+1->3   0.013544  0.010994  0.017905    14/14      0.000122  0.000366
+2->3   0.003420  0.002624  0.005710    14/14      0.000122  0.000366
+
+--- offset-class consistency (median over mice) ---
+           share of 12x12 classes with the sign of the overall net flow  most negative class  most positive class
+raw   1<->2                                                         0.545               -0.332                0.410
+      1<->3                                                         0.715               -0.076                0.210
+      2<->3                                                         0.764               -0.086                0.254
+local 1<->2                                                         0.667               -0.017                0.011
+      1<->3                                                         0.941               -0.006                0.052
+      2<->3                                                         0.878               -0.003                0.013
+
+--- spikes: jPECC asymmetry 10-100 ms ---
+        median    CI low   CI high mice > 0  p (Wilcoxon)  p (Holm)
+pair                                                               
+1->2  -0.017302 -0.031959  0.007250     5/14      0.090576  0.235474
+1->3  -0.000693 -0.018770  0.005917     7/14      0.463135  0.463135
+2->3   0.011644 -0.004945  0.044946    10/14      0.078491  0.235474
+
+--- summary of variants ---
+                                                    n mice  1->2 median 1->2 mice>0  1->2 p (Holm)  1->3 median 1->3 mice>0  1->3 p (Holm)  2->3 median 2->3 mice>0  2->3 p (Holm)
+variant                                                                                                                                                                  
+LFP raw: net GC, forward                                14   -0.044782       2/14      0.001221   -0.000309       7/14      0.807739    0.038007      13/14      0.001099
+LFP raw: net GC, reversal-corrected (MAIN)              14    0.009868       9/14      0.153076    0.027873      13/14      0.000732    0.086921      13/14      0.000732
+LFP raw: net GC, reversal-corrected, ALL 18 mice        18    0.016286      13/18      0.023674    0.024986      15/18      0.000504    0.085158      17/18      0.000046
+LFP local: net GC, forward                              14   -0.000311       6/14      0.669800    0.005537      14/14      0.000366    0.001102      13/14      0.000732
+LFP local: net GC, reversal-corrected (MAIN)            14    0.000086       7/14      0.625732    0.013544      14/14      0.000366    0.003420      14/14      0.000366
+LFP local: net GC, reversal-corrected, ALL 18 mice      18    0.000772      11/18      0.098740    0.012326      17/18      0.000107    0.003420      17/18      0.000046
+spikes: jPECC asymmetry 10-100 ms (MAIN)                14   -0.017302       5/14      0.235474   -0.000693       7/14      0.463135    0.011644      10/14      0.235474
+spikes: jPECC asymmetry 10-50 ms                        14   -0.015798       4/14      0.181152   -0.006503       4/14      0.181152    0.012904      11/14      0.148315
+spikes: jPECC asymmetry 20-200 ms                       14   -0.032320       4/14      0.060791   -0.007435       3/14      0.060791    0.013165      10/14      0.067627
+spikes: jPECC asymmetry 10-100 ms, ALL 18 mice          18   -0.015453       7/18      0.216766    0.001574      10/18      0.831726    0.019638      13/18      0.091095
+
+--- questionnaire options ---
+            GC raw: median [95% CI] GC local: median [95% CI]               net GC raw (rev.-corr.)             net GC local (rev.-corr.)                       jPECC asymmetry
+Area 1 => 2  0.0451 [0.0296, 0.0717]   0.0071 [0.0037, 0.0148]  +0.0099 (9/14 mice > 0, p = 1.5e-01)  +0.0001 (7/14 mice > 0, p = 6.3e-01)  -0.0173 (5/14 mice > 0, p = 2.4e-01)
+Area 3 => 2  0.0244 [0.0166, 0.0307]   0.0046 [0.0035, 0.0063]  -0.0869 (1/14 mice > 0, p = 7.3e-04)  -0.0034 (0/14 mice > 0, p = 3.7e-04)  -0.0116 (4/14 mice > 0, p = 2.4e-01)
+Area 3 => 1  0.0263 [0.0228, 0.0296]   0.0117 [0.0103, 0.0158]  -0.0279 (1/14 mice > 0, p = 7.3e-04)  -0.0135 (0/14 mice > 0, p = 3.7e-04)  +0.0007 (7/14 mice > 0, p = 4.6e-01)
+
+--- per-animal QC ---
+                     1                                    2                                    3                    
+      adjacent r (raw) periodicity (local) adjacent r (raw) periodicity (local) adjacent r (raw) periodicity (local)
+mouse                                                                                                               
+1                0.957               0.078            0.994               0.031            0.990              -0.169
+2                0.503               0.464            0.648               0.229            0.771               0.052
+3                0.953               0.002            0.995              -0.162            0.987              -0.087
+4                0.958              -0.130            0.993              -0.065            0.990              -0.151
+5                0.968              -0.084            0.995              -0.193            0.993              -0.156
+6                0.906              -0.206            0.996              -0.178            0.995              -0.130
+7                0.979               0.078            0.996               0.012            0.987              -0.152
+8                0.964               0.073            0.996              -0.049            0.987              -0.131
+9                0.929              -0.041            0.996              -0.017            0.988              -0.060
+10               0.966               0.398            0.995               0.655            0.990               0.006
+11               0.956              -0.168            0.996              -0.151            0.990              -0.062
+12               0.928               0.216            0.981               0.160            0.986              -0.061
+13               0.728              -0.044            0.956              -0.137            0.983              -0.047
+14               0.931               0.589            0.994               0.753            0.986              -0.140
+15               0.959                 NaN            0.992               1.218            0.985               0.113
+16               0.918              -0.015            0.977              -0.130            0.985              -0.176
+17               0.898              -0.174            0.980              -0.192            0.989              -0.112
+18               0.900                 NaN            0.992              -0.106            0.995              -0.022

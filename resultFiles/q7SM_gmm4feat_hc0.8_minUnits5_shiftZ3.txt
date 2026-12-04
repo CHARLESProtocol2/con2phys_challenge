@@ -1,0 +1,84 @@
+Q7 SM - fraction of putative fast-spiking (FS) units per area
+valid units = 1381 / 1449 (>= 100 spikes, negative trough, aligned); features: ttp_ms, peak_trough_ratio, repol_slope, recovery_slope (waveform normalised to trough depth); 2-component Gaussian mixture on all units; high-confidence FS: P(FS) >= 0.8
+mouse x area QC: >= 5 valid units, |robust z of median TTP| <= 3.0
+stats: median over mice + bootstrap CI; Friedman; Wilcoxon top vs others (Holm)
+
+BIC (1-4 components): 1: 11135, 2: 9183, 3: 9107, 4: 8990
+class counts (all valid units):
+cls    FS    RS  uncertain   All
+area                            
+1      55   543         29   627
+2     111   320         30   461
+3      98   153         42   293
+All   264  1016        101  1381
+
+median features per class:
+           ttp_ms  peak_trough_ratio  repol_slope  recovery_slope  half_width_ms
+cls                                                                             
+FS         0.2767             0.4341       8.1093         -0.6852         0.1400
+RS         0.5400             0.3771       4.1941         -0.7050         0.2167
+uncertain  0.4967             0.3352       4.5214         -0.5314         0.2100
+
+excluded mouse x area cells: m14/A1
+
+--- validation (per-mouse medians, FS vs RS, Wilcoxon, Holm over areas) ---
+                median RS median FS FS > RS  p (Holm)
+metric     area                                      
+rate_hz    1     6.592493  7.894687    6/13  0.786865
+           2      2.63146  4.907015   14/18  0.041626
+           3     3.938003  8.966464   16/18  0.003868
+lv         1     0.860064  0.841315    7/13       1.0
+           2      0.79122  0.845289   11/18       1.0
+           3     1.278089  0.980674    5/18    0.0168
+burst_frac 1      0.03199  0.033876    8/13  0.828613
+           2      0.00426  0.014585   15/18  0.000984
+           3     0.014704  0.025859   11/18  0.828613
+
+--- MAIN: high-confidence FS fraction, n = 17 mice ---
+        median  CI low  CI high  # mice top
+area                                       
+Area 1  0.0312  0.0145   0.1064           0
+Area 2  0.2045  0.1538   0.3636           5
+Area 3  0.3333  0.2857   0.4000          12
+Friedman p = 9.47e-06
+                 mice top > other  p (Wilcoxon)  p (Holm)
+comparison                                               
+Area 3 vs Area 1            17/17      0.000292  0.000585
+Area 3 vs Area 2            12/17      0.029873  0.029873
+
+per mouse x area FS fraction (MAIN, NaN = excluded):
+area       1      2      3
+mouse                     
+1      0.034  0.389  0.286
+2      0.026  0.368  0.312
+3      0.106  0.154  0.364
+4      0.030  0.333  0.333
+5      0.018  0.151  0.273
+6      0.031  0.095  0.500
+7      0.382  0.296  0.542
+8      0.061  0.156  0.333
+9      0.188  0.438  0.262
+10     0.048  0.200  0.333
+11     0.000  0.194  0.222
+12     0.000  0.417  0.300
+13     0.014  0.143  0.214
+14       NaN  0.200  0.267
+15     0.154  0.152  0.400
+16     0.000  0.351  0.429
+17     0.000  0.205  0.300
+18     0.143  0.364  0.500
+
+--- robustness ---
+                                                    n mice    Area 1    Area 2    Area 3     top  # mice top    Friedman p top vs others, p (Holm)
+variant                                                                                                                                           
+high-confidence FS, 4 features (MAIN)                   17  0.031250  0.204545  0.333333  Area 3          12  9.472060e-06       5.8e-04 / 3.0e-02
+P(FS)-weighted fraction                                 17  0.067597  0.267914  0.392316  Area 3          12  4.856007e-06       3.1e-05 / 4.6e-03
+high-confidence FS / confident units only               17  0.032258  0.225000  0.391304  Area 3          12  3.138889e-06       3.1e-05 / 7.2e-03
+high-confidence FS, 2 features (TTP + ratio)            17  0.000000  0.166667  0.266667  Area 3          14  4.897299e-07       5.8e-04 / 2.7e-02
+fixed threshold TTP < 0.35 ms                           17  0.000000  0.166667  0.266667  Area 3          13  1.727808e-06       5.8e-04 / 3.0e-02
+fixed threshold TTP < 0.40 ms                           17  0.000000  0.204545  0.375000  Area 3          14  4.070419e-06       3.1e-05 / 8.0e-03
+fixed threshold TTP < 0.45 ms                           17  0.128205  0.272727  0.400000  Area 3          13  1.756427e-04       1.7e-03 / 2.6e-03
+fixed threshold TTP < 0.50 ms                           17  0.508475  0.277778  0.500000  Area 1           7  1.213375e-02       1.1e-02 / 4.9e-01
+high-confidence FS, all cells (no mouse x area QC)      18  0.032574  0.202273  0.322917  Area 3          12  4.604389e-05       6.6e-03 / 2.5e-02
+high-confidence FS, only shift QC (no minimum)          17  0.031250  0.204545  0.333333  Area 3          12  9.472060e-06       5.8e-04 / 3.0e-02
+fixed threshold TTP < 0.45 ms, all cells (as v1)        18  0.160594  0.247475  0.400000  Area 3          13  4.428753e-04       4.7e-03 / 2.6e-03

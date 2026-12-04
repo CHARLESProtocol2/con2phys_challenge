@@ -1,0 +1,277 @@
+Q11 SM pseudo-population extension - information about variable A per area (units pooled across mice)
+Units: rate >= 1.0 Hz in first 200 ms after stim + last 200 ms before outcome, >= 10 trials per B x C cell. Pseudo-trials: per mouse and cell, trials split train/test (0.67/0.33) before sampling; 100 train / 50 test pseudo-trials per cell; one trial per mouse for all its units. Decoder: shrinkage LDA (Ledoit-Wolf, equal priors) on sqrt counts, balanced accuracy (chance 0.5). N = 290 units per area. Estimate = mean of 100 resamples; 95 % CI = bootstrap over units (200), re-centred; null = label shuffle (100 perms x 5 resamples per area, pooled over areas); area tests = permutation of area labels (200 perms x 5 resamples). Unit of resampling = unit (neuron), not mouse.
+
+trials: 10373 total, 9818 valid; stim->outcome < 250 ms: 0.175, < 400 ms: 0.553; fewest trials per cell: {'B0 C0 (correct)': 134, 'B0 C2 (error)': 11, 'B1 C0 (error)': 13, 'B1 C2 (correct)': 73}
+pseudo-population per area:
+        all units  included units  mice contributing  largest single-mouse share (%)  mouse with largest share
+Area 1        649             613                 18                            10.6                        13
+Area 2        478             369                 18                            14.6                         5
+Area 3        322             290                 18                            14.5                         9
+
+units per mouse:
+mouse   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18
+Area 1  52  38  45  31  59  32  37  33  48  21  16  19  65  15  14  52  22  14
+Area 2  17  18  24   5  54  17  19  18  16   4  31   8  19   5  31  27  38  18
+Area 3   7  18  10  16  13   7  24  23  42  13  15   9  14  15  15   7  30  12
+
+--- windows ---
+curve windows: crossing fraction in key windows
+                           align  start  cross all  cross correct  cross error
+key                                                                           
+first 250 ms after stim     stim  -0.00      0.175          0.179        0.159
+last 250 ms before outcome   out  -0.25      0.175          0.179        0.159
+first 250 ms after outcome   out  -0.00      0.000          0.000        0.000
+segment windows kept: {'out': 16, 'pre': 9, 'stim': 2}
+     seg align  start    rel  min_trials  frac_trials
+0    pre    ts   0.00  0.125          11        0.999
+1    pre    ts   0.05  0.175          11        0.999
+2    pre    ts   0.10  0.225          11        0.999
+3    pre    ts   0.15  0.275          11        0.999
+4    pre    ts   0.20  0.325          11        0.998
+5    pre    ts   0.25  0.375          11        0.909
+6    pre    ts   0.30  0.425          10        0.779
+7    pre    ts   0.35  0.475           8        0.660
+8    pre    ts   0.40  0.525           6        0.559
+9   stim  stim   0.00  0.125           7        0.825
+10  stim   out  -0.25 -0.125           7        0.825
+11   out   out   0.00  0.125          11        1.000
+12   out   out   0.05  0.175          11        1.000
+13   out   out   0.10  0.225          11        1.000
+14   out   out   0.15  0.275          11        1.000
+15   out   out   0.20  0.325          11        1.000
+16   out   out   0.25  0.375          11        1.000
+17   out   out   0.30  0.425          11        1.000
+18   out   out   0.35  0.475          11        1.000
+19   out   out   0.40  0.525          11        1.000
+20   out   out   0.45  0.575          11        1.000
+21   out   out   0.50  0.625          11        1.000
+22   out   out   0.55  0.675          11        1.000
+23   out   out   0.60  0.725          11        1.000
+24   out   out   0.65  0.775          11        1.000
+25   out   out   0.70  0.825          11        1.000
+26   out   out   0.75  0.875          11        1.000
+
+--- time-resolved A, 250 ms (window centres in s) ---
+Area 1 mean: stim-0.375:0.544, stim-0.325:0.542, stim-0.275:0.540, stim-0.225:0.533, stim-0.175:0.524, stim-0.125:0.515, stim-0.075:0.513, stim-0.025:0.524, stim+0.025:0.545, stim+0.075:0.576, stim+0.125:0.620, stim+0.175:0.688, stim+0.225:0.737, stim+0.275:0.762, stim+0.325:0.786, stim+0.375:0.823, out-0.375:0.575, out-0.325:0.567, out-0.275:0.590, out-0.225:0.602, out-0.175:0.607, out-0.125:0.632, out-0.075:0.664, out-0.025:0.753, out+0.025:0.834, out+0.075:0.914, out+0.125:0.959, out+0.175:0.982, out+0.225:0.988, out+0.275:0.992, out+0.325:0.992, out+0.375:0.991, out+0.425:0.991, out+0.475:0.988, out+0.525:0.984, out+0.575:0.984, out+0.625:0.987, out+0.675:0.984, out+0.725:0.979, out+0.775:0.973, out+0.825:0.966, out+0.875:0.963
+Area 2 mean: stim-0.375:0.570, stim-0.325:0.554, stim-0.275:0.545, stim-0.225:0.549, stim-0.175:0.535, stim-0.125:0.557, stim-0.075:0.543, stim-0.025:0.540, stim+0.025:0.583, stim+0.075:0.650, stim+0.125:0.716, stim+0.175:0.787, stim+0.225:0.818, stim+0.275:0.820, stim+0.325:0.806, stim+0.375:0.798, out-0.375:0.599, out-0.325:0.616, out-0.275:0.628, out-0.225:0.618, out-0.175:0.630, out-0.125:0.632, out-0.075:0.700, out-0.025:0.736, out+0.025:0.775, out+0.075:0.818, out+0.125:0.894, out+0.175:0.946, out+0.225:0.976, out+0.275:0.988, out+0.325:0.992, out+0.375:0.996, out+0.425:0.996, out+0.475:0.995, out+0.525:0.994, out+0.575:0.991, out+0.625:0.985, out+0.675:0.983, out+0.725:0.981, out+0.775:0.979, out+0.825:0.980, out+0.875:0.976
+Area 3 mean: stim-0.375:0.516, stim-0.325:0.517, stim-0.275:0.526, stim-0.225:0.568, stim-0.175:0.555, stim-0.125:0.552, stim-0.075:0.545, stim-0.025:0.518, stim+0.025:0.543, stim+0.075:0.639, stim+0.125:0.743, stim+0.175:0.803, stim+0.225:0.822, stim+0.275:0.855, stim+0.325:0.865, stim+0.375:0.873, out-0.375:0.628, out-0.325:0.630, out-0.275:0.636, out-0.225:0.631, out-0.175:0.635, out-0.125:0.669, out-0.075:0.767, out-0.025:0.841, out+0.025:0.891, out+0.075:0.915, out+0.125:0.934, out+0.175:0.942, out+0.225:0.945, out+0.275:0.945, out+0.325:0.960, out+0.375:0.974, out+0.425:0.973, out+0.475:0.970, out+0.525:0.964, out+0.575:0.957, out+0.625:0.960, out+0.675:0.969, out+0.725:0.969, out+0.775:0.971, out+0.825:0.975, out+0.875:0.976
+null 95th pct: stim-0.375:0.533, stim-0.325:0.536, stim-0.275:0.535, stim-0.225:0.538, stim-0.175:0.534, stim-0.125:0.537, stim-0.075:0.535, stim-0.025:0.531, stim+0.025:0.531, stim+0.075:0.537, stim+0.125:0.534, stim+0.175:0.530, stim+0.225:0.533, stim+0.275:0.532, stim+0.325:0.530, stim+0.375:0.534, out-0.375:0.535, out-0.325:0.536, out-0.275:0.535, out-0.225:0.541, out-0.175:0.540, out-0.125:0.539, out-0.075:0.535, out-0.025:0.533, out+0.025:0.534, out+0.075:0.531, out+0.125:0.529, out+0.175:0.530, out+0.225:0.531, out+0.275:0.534, out+0.325:0.535, out+0.375:0.535, out+0.425:0.532, out+0.475:0.533, out+0.525:0.535, out+0.575:0.532, out+0.625:0.533, out+0.675:0.533, out+0.725:0.534, out+0.775:0.537, out+0.825:0.535, out+0.875:0.538
+onset / peak:
+        pre-stim level  onset stim (s)  rise onset stim (s)  peak stim (s)  peak acc stim  onset out (s)  rise onset out (s)  peak out (s)  peak acc out
+area                                                                                                                                                    
+Area 1           0.533          -0.375                0.075          0.375          0.823         -0.375              -0.275         0.275         0.992
+Area 2           0.552          -0.375                0.075          0.275          0.820         -0.375              -0.375         0.375         0.996
+Area 3           0.539          -0.225                0.075          0.375          0.873         -0.375              -0.375         0.875         0.976
+key windows:
+                       window    area    accuracy [95 % CI]  null 95th pct  above null  trials crossing other event
+0     first 250 ms after stim  Area 1  0.620 [0.520, 0.725]          0.534        True                        0.175
+1     first 250 ms after stim  Area 2  0.716 [0.621, 0.801]          0.534        True                        0.175
+2     first 250 ms after stim  Area 3  0.743 [0.663, 0.828]          0.534        True                        0.175
+3  last 250 ms before outcome  Area 1  0.632 [0.551, 0.757]          0.539        True                        0.175
+4  last 250 ms before outcome  Area 2  0.632 [0.508, 0.743]          0.539        True                        0.175
+5  last 250 ms before outcome  Area 3  0.669 [0.559, 0.789]          0.539        True                        0.175
+6  first 250 ms after outcome  Area 1  0.959 [0.864, 1.000]          0.529        True                        0.000
+7  first 250 ms after outcome  Area 2  0.894 [0.819, 0.964]          0.529        True                        0.000
+8  first 250 ms after outcome  Area 3  0.934 [0.859, 0.999]          0.529        True                        0.000
+area permutation tests:
+                     statistic             pair  value a  value b  difference  p (permutation)  p Holm (3 pairs)
+0                   onset stim  Area 1 - Area 2  -0.3750  -0.3750      0.0000           1.0000            1.0000
+1                    rise stim  Area 1 - Area 2   0.0750   0.0750      0.0000           1.0000            1.0000
+2                    peak stim  Area 1 - Area 2   0.3750   0.2750      0.1000           0.2736            0.8209
+3                    onset out  Area 1 - Area 2  -0.3750  -0.3750      0.0000           1.0000            1.0000
+4                     rise out  Area 1 - Area 2  -0.2750  -0.3750      0.1000           0.4876            0.9851
+5                     peak out  Area 1 - Area 2   0.2750   0.3750     -0.1000           0.5871            0.5871
+6      first 250 ms after stim  Area 1 - Area 2   0.6197   0.7156     -0.0960           0.0348            0.1045
+7   last 250 ms before outcome  Area 1 - Area 2   0.6316   0.6325     -0.0009           0.9900            1.0000
+8   first 250 ms after outcome  Area 1 - Area 2   0.9594   0.8937      0.0658           0.1393            0.4179
+9                   onset stim  Area 1 - Area 3  -0.3750  -0.2250     -0.1500           0.6368            1.0000
+10                   rise stim  Area 1 - Area 3   0.0750   0.0750      0.0000           1.0000            1.0000
+11                   peak stim  Area 1 - Area 3   0.3750   0.3750      0.0000           1.0000            1.0000
+12                   onset out  Area 1 - Area 3  -0.3750  -0.3750      0.0000           1.0000            1.0000
+13                    rise out  Area 1 - Area 3  -0.2750  -0.3750      0.1000           0.3284            0.9851
+14                    peak out  Area 1 - Area 3   0.2750   0.8750     -0.6000           0.0050            0.0149
+15     first 250 ms after stim  Area 1 - Area 3   0.6197   0.7428     -0.1232           0.0348            0.1045
+16  last 250 ms before outcome  Area 1 - Area 3   0.6316   0.6693     -0.0377           0.3930            1.0000
+17  first 250 ms after outcome  Area 1 - Area 3   0.9594   0.9344      0.0250           0.4229            0.4229
+18                  onset stim  Area 2 - Area 3  -0.3750  -0.2250     -0.1500           0.6119            1.0000
+19                   rise stim  Area 2 - Area 3   0.0750   0.0750      0.0000           1.0000            1.0000
+20                   peak stim  Area 2 - Area 3   0.2750   0.3750     -0.1000           0.2886            0.8209
+21                   onset out  Area 2 - Area 3  -0.3750  -0.3750      0.0000           1.0000            1.0000
+22                    rise out  Area 2 - Area 3  -0.3750  -0.3750      0.0000           1.0000            1.0000
+23                    peak out  Area 2 - Area 3   0.3750   0.8750     -0.5000           0.0100            0.0199
+24     first 250 ms after stim  Area 2 - Area 3   0.7156   0.7428     -0.0272           0.6020            0.6020
+25  last 250 ms before outcome  Area 2 - Area 3   0.6325   0.6693     -0.0368           0.3532            1.0000
+26  first 250 ms after outcome  Area 2 - Area 3   0.8937   0.9344     -0.0407           0.1542            0.4179
+
+A, B, C in key windows:
+          first 250 ms after stim  last 250 ms before outcome  first 250 ms after outcome
+A Area 1                    0.620                       0.632                       0.959
+A Area 2                    0.716                       0.632                       0.894
+A Area 3                    0.743                       0.669                       0.934
+B Area 1                    0.677                       0.681                       0.681
+B Area 2                    0.687                       0.690                       0.697
+B Area 3                    0.643                       0.648                       0.625
+C Area 1                    0.771                       0.937                       0.908
+C Area 2                    0.813                       0.967                       0.933
+C Area 3                    0.745                       0.867                       0.819
+
+--- 100 ms windows ---
+        pre-stim level  onset stim (s)  rise onset stim (s)  peak stim (s)  peak acc stim  onset out (s)  rise onset out (s)  peak out (s)  peak acc out
+area                                                                                                                                                    
+Area 1           0.517            0.10                 0.10           0.45          0.797          -0.20               -0.20          0.35         0.964
+Area 2           0.529           -0.05                 0.05           0.25          0.787          -0.45               -0.35          0.45         0.986
+Area 3           0.523            0.10                 0.15           0.40          0.831          -0.45               -0.45          0.40         0.946
+                                             Area 1                   Area 2                   Area 3
+last 100 ms before outcome  0.617 (null 95th 0.530)  0.602 (null 95th 0.530)  0.672 (null 95th 0.530)
+first 100 ms after outcome  0.853 (null 95th 0.535)  0.802 (null 95th 0.535)  0.910 (null 95th 0.535)
+first 100 ms after stim     0.508 (null 95th 0.543)  0.573 (null 95th 0.543)  0.516 (null 95th 0.543)
+
+--- cross-side generalisation (curves) ---
+                       window    area    accuracy [95 % CI]  null 2.5 %  null 97.5 %                reading
+0     first 250 ms after stim  Area 1  0.417 [0.312, 0.517]       0.465        0.534         choice (flips)
+1     first 250 ms after stim  Area 2  0.418 [0.313, 0.503]       0.465        0.534         choice (flips)
+2     first 250 ms after stim  Area 3  0.546 [0.436, 0.646]       0.465        0.534  outcome (generalises)
+3  last 250 ms before outcome  Area 1  0.193 [0.083, 0.323]       0.470        0.534         choice (flips)
+4  last 250 ms before outcome  Area 2  0.174 [0.104, 0.265]       0.470        0.534         choice (flips)
+5  last 250 ms before outcome  Area 3  0.349 [0.264, 0.434]       0.470        0.534         choice (flips)
+6  first 250 ms after outcome  Area 1  0.697 [0.524, 0.915]       0.469        0.528  outcome (generalises)
+7  first 250 ms after outcome  Area 2  0.458 [0.353, 0.583]       0.469        0.528         choice (flips)
+8  first 250 ms after outcome  Area 3  0.748 [0.628, 0.853]       0.469        0.528  outcome (generalises)
+
+--- accuracy vs N (key windows, mean of 20 draws) ---
+window first 250 ms after outcome               first 250 ms after stim               last 250 ms before outcome              
+area                            1      2      3                       1      2      3                          1      2      3
+N                                                                                                                             
+10                          0.598  0.629  0.626                   0.534  0.590  0.582                      0.521  0.538  0.567
+25                          0.706  0.683  0.738                   0.561  0.605  0.620                      0.533  0.566  0.580
+50                          0.746  0.725  0.803                   0.549  0.636  0.633                      0.568  0.589  0.609
+100                         0.860  0.817  0.884                   0.576  0.662  0.699                      0.580  0.605  0.630
+200                         0.951  0.856  0.922                   0.611  0.715  0.735                      0.623  0.621  0.679
+290                         0.965  0.891  0.935                   0.625  0.726  0.746                      0.640  0.640  0.676
+369                         0.971  0.912    NaN                   0.628  0.708    NaN                      0.631  0.620    NaN
+613                         0.993    NaN    NaN                   0.632    NaN    NaN                      0.635    NaN    NaN
+
+--- segment level (nested best window), A ---
+         trial start -> stim       stim -> outcome       outcome -> +1 s best window, all segments
+Area 1  0.526 [0.446, 0.636]  0.607 [0.512, 0.722]  0.987 [0.942, 1.000]      0.987 [0.942, 1.000]
+Area 2  0.539 [0.439, 0.644]  0.711 [0.576, 0.809]  0.991 [0.935, 1.000]      0.991 [0.935, 1.000]
+Area 3  0.504 [0.404, 0.599]  0.695 [0.546, 0.797]  0.963 [0.888, 1.000]      0.963 [0.888, 1.000]
+                      segment             pair  difference  p (permutation)  involves top     top  p Holm (top vs others)
+0         trial start -> stim  Area 1 - Area 2     -0.0125           0.6766          True  Area 2                  0.6766
+1         trial start -> stim  Area 1 - Area 3      0.0229           0.5224         False  Area 2                     NaN
+2         trial start -> stim  Area 2 - Area 3      0.0353           0.3284          True  Area 2                  0.6567
+3             stim -> outcome  Area 1 - Area 2     -0.1043           0.0398          True  Area 2                  0.0796
+4             stim -> outcome  Area 1 - Area 3     -0.0884           0.0945         False  Area 2                     NaN
+5             stim -> outcome  Area 2 - Area 3      0.0160           0.8408          True  Area 2                  0.8408
+6             outcome -> +1 s  Area 1 - Area 2     -0.0034           0.6667          True  Area 2                  0.6667
+7             outcome -> +1 s  Area 1 - Area 3      0.0243           0.0448         False  Area 2                     NaN
+8             outcome -> +1 s  Area 2 - Area 3      0.0277           0.0299          True  Area 2                  0.0597
+9   best window, all segments  Area 1 - Area 2     -0.0034           0.6667          True  Area 2                  0.6667
+10  best window, all segments  Area 1 - Area 3      0.0243           0.0448         False  Area 2                     NaN
+11  best window, all segments  Area 2 - Area 3      0.0277           0.0299          True  Area 2                  0.0597
+label shuffle:
+                           Area 1  Area 2  Area 3
+trial start -> stim         0.493   0.491   0.494
+stim -> outcome             0.481   0.478   0.493
+outcome -> +1 s             0.500   0.499   0.512
+best window, all segments   0.494   0.493   0.497
+chosen segment (overall best window):
+                     Area 1  Area 2  Area 3
+trial start -> stim     0.0     0.0     0.0
+stim -> outcome         0.0     0.0     0.0
+outcome -> +1 s         1.0     1.0     1.0
+cross-side, segment level:
+         trial start -> stim       stim -> outcome       outcome -> +1 s best window, all segments
+Area 1  0.478 [0.413, 0.554]  0.435 [0.335, 0.545]  0.922 [0.817, 0.982]      0.922 [0.817, 0.982]
+Area 2  0.451 [0.376, 0.541]  0.491 [0.375, 0.601]  0.940 [0.855, 0.995]      0.940 [0.855, 0.995]
+Area 3  0.465 [0.405, 0.550]  0.551 [0.419, 0.663]  0.873 [0.763, 0.963]      0.871 [0.756, 0.961]
+
+--- leave-one-mouse-out (N = 248) ---
+    removed    area  trial start -> stim  stim -> outcome  outcome -> +1 s  best window, all segments
+0         1  Area 1                0.512            0.606            0.980                      0.980
+1         1  Area 2                0.570            0.701            0.986                      0.986
+2         1  Area 3                0.493            0.714            0.960                      0.960
+3         2  Area 1                0.511            0.582            0.975                      0.975
+4         2  Area 2                0.533            0.690            0.989                      0.989
+5         2  Area 3                0.485            0.702            0.958                      0.958
+6         3  Area 1                0.510            0.610            0.989                      0.989
+7         3  Area 2                0.546            0.693            0.991                      0.991
+8         3  Area 3                0.507            0.719            0.958                      0.958
+9         4  Area 1                0.521            0.615            0.980                      0.980
+10        4  Area 2                0.551            0.690            0.989                      0.989
+11        4  Area 3                0.511            0.728            0.961                      0.961
+12        5  Area 1                0.538            0.607            0.987                      0.987
+13        5  Area 2                0.545            0.674            0.992                      0.992
+14        5  Area 3                0.512            0.715            0.951                      0.951
+15        6  Area 1                0.535            0.614            0.978                      0.978
+16        6  Area 2                0.533            0.729            0.991                      0.991
+17        6  Area 3                0.492            0.682            0.962                      0.962
+18        7  Area 1                0.527            0.612            0.983                      0.983
+19        7  Area 2                0.536            0.692            0.988                      0.988
+20        7  Area 3                0.510            0.666            0.962                      0.962
+21        8  Area 1                0.524            0.611            0.980                      0.980
+22        8  Area 2                0.536            0.722            0.991                      0.991
+23        8  Area 3                0.519            0.688            0.941                      0.941
+24        9  Area 1                0.512            0.579            0.971                      0.971
+25        9  Area 2                0.524            0.691            0.990                      0.990
+26        9  Area 3                0.512            0.705            0.954                      0.954
+27       10  Area 1                0.520            0.628            0.987                      0.987
+28       10  Area 2                0.544            0.706            0.989                      0.989
+29       10  Area 3                0.538            0.655            0.962                      0.962
+30       11  Area 1                0.514            0.610            0.980                      0.980
+31       11  Area 2                0.556            0.649            0.979                      0.979
+32       11  Area 3                0.505            0.677            0.958                      0.958
+33       12  Area 1                0.522            0.625            0.980                      0.980
+34       12  Area 2                0.538            0.704            0.991                      0.991
+35       12  Area 3                0.526            0.697            0.960                      0.960
+36       13  Area 1                0.519            0.594            0.985                      0.985
+37       13  Area 2                0.550            0.728            0.995                      0.995
+38       13  Area 3                0.498            0.723            0.969                      0.969
+39       14  Area 1                0.516            0.588            0.981                      0.981
+40       14  Area 2                0.532            0.700            0.990                      0.990
+41       14  Area 3                0.528            0.712            0.964                      0.964
+42       15  Area 1                0.542            0.608            0.987                      0.987
+43       15  Area 2                0.540            0.722            0.994                      0.994
+44       15  Area 3                0.524            0.708            0.965                      0.965
+45       16  Area 1                0.534            0.606            0.984                      0.984
+46       16  Area 2                0.545            0.701            0.993                      0.993
+47       16  Area 3                0.511            0.696            0.961                      0.961
+48       17  Area 1                0.546            0.608            0.980                      0.980
+49       17  Area 2                0.533            0.685            0.990                      0.990
+50       17  Area 3                0.494            0.699            0.945                      0.945
+51       18  Area 1                0.520            0.609            0.977                      0.977
+52       18  Area 2                0.546            0.715            0.985                      0.985
+53       18  Area 3                0.510            0.717            0.944                      0.944
+        trial start -> stim stim -> outcome outcome -> +1 s best window, all segments earliest A rise onset stim earliest A rise onset out
+removed                                                                                                                                   
+1                    Area 2          Area 3          Area 2                    Area 2                     Area 2    Area 1, Area 2, Area 3
+2                    Area 2          Area 3          Area 2                    Area 2                     Area 2            Area 2, Area 3
+3                    Area 2          Area 3          Area 2                    Area 2                     Area 2    Area 1, Area 2, Area 3
+4                    Area 2          Area 3          Area 2                    Area 2             Area 2, Area 3            Area 2, Area 3
+5                    Area 2          Area 3          Area 2                    Area 2             Area 1, Area 2            Area 2, Area 3
+6                    Area 1          Area 2          Area 2                    Area 2             Area 2, Area 3            Area 2, Area 3
+7                    Area 2          Area 2          Area 2                    Area 2                     Area 2    Area 1, Area 2, Area 3
+8                    Area 2          Area 2          Area 2                    Area 2                     Area 2            Area 2, Area 3
+9                    Area 2          Area 3          Area 2                    Area 2                     Area 2    Area 1, Area 2, Area 3
+10                   Area 2          Area 2          Area 2                    Area 2             Area 2, Area 3            Area 2, Area 3
+11                   Area 2          Area 3          Area 1                    Area 1     Area 1, Area 2, Area 3            Area 2, Area 3
+12                   Area 2          Area 2          Area 2                    Area 2                     Area 2    Area 1, Area 2, Area 3
+13                   Area 2          Area 2          Area 2                    Area 2             Area 1, Area 2    Area 1, Area 2, Area 3
+14                   Area 2          Area 3          Area 2                    Area 2                     Area 2    Area 1, Area 2, Area 3
+15                   Area 1          Area 2          Area 2                    Area 2                     Area 2            Area 2, Area 3
+16                   Area 2          Area 2          Area 2                    Area 2                     Area 2            Area 2, Area 3
+17                   Area 1          Area 3          Area 2                    Area 2                     Area 2            Area 2, Area 3
+18                   Area 2          Area 3          Area 2                    Area 2                     Area 2            Area 2, Area 3
+trial start -> stim: {'Area 2': 15, 'Area 1': 3}
+stim -> outcome: {'Area 3': 10, 'Area 2': 8}
+outcome -> +1 s: {'Area 2': 17, 'Area 1': 1}
+best window, all segments: {'Area 2': 17, 'Area 1': 1}
+earliest A rise onset stim: {'Area 2': 12, 'Area 2, Area 3': 3, 'Area 1, Area 2': 2, 'Area 1, Area 2, Area 3': 1}
+earliest A rise onset out: {'Area 2, Area 3': 11, 'Area 1, Area 2, Area 3': 7}
+
+--- answer rule ---
+                     segment     top  estimate p Holm vs others  significant vs both  LOMO top count  cross-side above 0.5 (CI)  rule met
+0        trial start -> stim  Area 2    0.5389     0.677, 0.657                False              15                      False     False
+1            stim -> outcome  Area 2    0.7113    0.0796, 0.841                False               8                      False     False
+2            outcome -> +1 s  Area 2    0.9906    0.667, 0.0597                False              17                       True     False
+3  best window, all segments  Area 2    0.9906    0.667, 0.0597                False              17                       True     False

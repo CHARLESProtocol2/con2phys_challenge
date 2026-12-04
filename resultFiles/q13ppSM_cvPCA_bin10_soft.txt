@@ -1,0 +1,152 @@
+Q13 SM pseudo-population - dimensionality per area from trial-averaged responses, stim -> outcome
+MAIN: cvPCA (Stringer et al. 2019) of neurons x (4 conditions B x C x 40 bins) PSTHs; windows = first 200 ms after stim_start + last 200 ms before outcome, 10 ms bins; neurons >= 1.0 Hz in the windows and >= 10 trials per condition, pooled over mice; soft normalisation rate / (range + 5.0 sp/s); 50 random half-splits of the trials per condition (same split for all neurons of a mouse); dims = # PCs for 90% of the summed positive cv-variance (mean spectrum over splits); n_sig = # PCs with cv-variance > 0 in >= 95% of splits. N_MAIN = smallest pool; estimate = median over 100 draws; 95 % CI = bootstrap (1000, neurons + splits with replacement) re-centred on the estimate; permutation test of area labels (1000 permutations, 10 draws x 10 splits per permutation).
+
+trials: 10373 total, 9818 valid; stim->outcome percentiles (s) 1/5/25/50/75/95: [0.126 0.201 0.273 0.369 0.61  4.159]; < 200 ms: 0.049, < 400 ms: 0.553
+       trials  valid  B0 C0 (correct)  B0 C2 (error)  B1 C0 (error)  B1 C2 (correct)  other (B, C)  < 400 ms
+mouse                                                                                                       
+1         408    403              174             44             29              156             0       197
+2         850    839              346             49             37              407             0       465
+3         478    448              139             54             29              226             0       127
+4         505    491              218             11             13              249             0       395
+5         424    391              165             47             30              149             0       150
+6         471    454              175             60             28              191             0       326
+7         476    393              172             53             17              151             0        92
+8         663    632              246             23            111              252             0       345
+9         580    533              241             35             46              211             0       285
+10        663    632              273             50             15              294             0       283
+11        641    605              283             30             41              251             0       230
+12        437    367              136             71             38              122             0        71
+13        571    545              191             72             49              233             0       392
+14        505    479              134             91             27              227             0       316
+15        458    424              198             14            139               73             0       305
+16        626    588              244             55             44              245             0       338
+17        994    981              356            125             56              444             0       780
+18        623    613              231             22            104              256             0       337
+
+neurons per mouse and area (main pool):
+       Area 1  Area 2  Area 3
+mouse                        
+1          52      17       7
+2          38      18      18
+3          45      24      10
+4          31       5      16
+5          59      54      13
+6          32      17       7
+7          37      19      24
+8          33      18      23
+9          48      16      42
+10         21       4      13
+11         16      31      15
+12         19       8       9
+13         65      19      14
+14         15       5      15
+15         14      31      15
+16         52      27       7
+17         22      38      30
+18         14      18      12
+totals: {'Area 1': 613, 'Area 2': 369, 'Area 3': 290}; mice contributing: {'Area 1': 18, 'Area 2': 18, 'Area 3': 18}; largest single-mouse share (%): {'Area 1': 10.6, 'Area 2': 14.6, 'Area 3': 14.5}
+N_MAIN = 290
+
+--- spectra at N_MAIN ---
+Area 1: dims (mean spectrum) = 42; PC1 share = 0.441; PCs 1-5 share = 0.735; noise sum / data positive sum = -0.0473
+Area 2: dims (mean spectrum) = 38; PC1 share = 0.417; PCs 1-5 share = 0.804; noise sum / data positive sum = -0.0399
+Area 3: dims (mean spectrum) = 21; PC1 share = 0.426; PCs 1-5 share = 0.821; noise sum / data positive sum = 0.0112
+
+--- dimensionality vs N (median over 30 draws) ---
+metric  dims              nsig           pca_dims                 pr              
+area       1     2     3     1    2    3        1     2     3      1      2      3
+N                                                                                 
+25      15.5  16.0  12.5   2.0  2.0  3.0     19.0  18.0  17.0  15.16  14.04  11.98
+50      23.0  22.0  18.0   3.0  3.0  4.0     32.0  32.0  30.0  21.47  18.98  15.54
+100     32.0  30.5  20.5   4.0  5.0  5.0     51.0  50.0  47.0  28.44  24.99  18.92
+150     36.0  33.5  22.5   6.0  5.0  5.0     62.0  60.0  57.0  30.67  25.71  20.35
+200     38.5  35.5  21.5   6.5  5.0  6.0     69.0  68.0  63.0  34.00  27.30  20.73
+250     40.5  38.0  21.5   7.0  6.0  6.0     74.0  73.0  67.0  34.32  28.56  21.29
+290      NaN   NaN  21.0   NaN  NaN  8.0      NaN   NaN  70.0    NaN    NaN  21.60
+300     42.5  38.5   NaN   8.0  6.0  NaN     77.0  76.0   NaN  35.01  28.86    NaN
+369      NaN  40.0   NaN   NaN  7.0  NaN      NaN  79.0   NaN    NaN  29.55    NaN
+400     43.0   NaN   NaN  11.5  NaN  NaN     82.0   NaN   NaN  35.76    NaN    NaN
+500     45.0   NaN   NaN  17.0  NaN  NaN     84.0   NaN   NaN  36.50    NaN    NaN
+600     44.0   NaN   NaN  20.5  NaN  NaN     86.0   NaN   NaN  36.85    NaN    NaN
+613     44.0   NaN   NaN  24.0  NaN  NaN     86.0   NaN   NaN  36.98    NaN    NaN
+
+--- MAIN at N = 290 ---
+pools {1: 613, 2: 369, 3: 290}, mice {1: 18, 2: 18, 3: 18}
+      metric    area  median  CI low  CI high
+0       dims  Area 1  41.000  30.000   51.000
+1       dims  Area 2  38.000  29.000   46.000
+2       dims  Area 3  21.000  13.000   28.000
+3       nsig  Area 1   8.000   5.000   12.000
+4       nsig  Area 2   6.000   4.000   10.000
+5       nsig  Area 3   8.000   6.000   12.000
+6    sigfrac  Area 1   0.151   0.131    0.175
+7    sigfrac  Area 2   0.191   0.166    0.219
+8    sigfrac  Area 3   0.233   0.204    0.263
+9   pca_dims  Area 1  77.000  75.000   79.000
+10  pca_dims  Area 2  75.000  73.000   77.000
+11  pca_dims  Area 3  70.000  67.975   72.000
+12        pr  Area 1  34.493  29.705   39.257
+13        pr  Area 2  28.927  25.212   33.435
+14        pr  Area 3  21.597  18.274   25.458
+raw bootstrap (dims):
+        median  CI low  CI high  boot median  boot 2.5 %  boot 97.5 %
+Area 1    41.0    30.0     51.0         38.0        27.0         48.0
+Area 2    38.0    29.0     46.0         33.0        24.0         41.0
+Area 3    21.0    13.0     28.0         22.0        14.0         29.0
+raw bootstrap (nsig):
+        median  CI low  CI high  boot median  boot 2.5 %  boot 97.5 %
+Area 1     8.0     5.0     12.0          7.0         4.0         11.0
+Area 2     6.0     4.0     10.0          6.0         4.0         10.0
+Area 3     8.0     6.0     12.0          6.0         4.0         10.0
+              pair  observed mean diff (dims)  p (permutation)
+0  Area 1 - Area 2                       1.68           0.8172
+1  Area 1 - Area 3                      20.20           0.0120
+2  Area 2 - Area 3                      18.14           0.0130
+
+--- controls / robustness (median [95 % CI]; p = permutation) ---
+                                   variant       metric    N mice (A1/A2/A3)             Area 1             Area 2              Area 3     top   p 1-2   p 1-3   p 2-3
+0   MAIN (10 ms, soft norm., 4 conditions)         dims  290        18/18/18  41.0 [30.0, 51.0]  38.0 [29.0, 46.0]   21.0 [13.0, 28.0]  Area 1  0.8172  0.0120  0.0130
+1                              MAIN, n_sig         nsig  290        18/18/18    8.0 [5.0, 12.0]    6.0 [4.0, 10.0]     8.0 [6.0, 12.0]     tie     NaN     NaN     NaN
+2             MAIN, dims with signed total  dims_signed  290        18/18/18  41.0 [30.0, 51.0]  38.0 [29.0, 46.0]   21.0 [13.0, 28.0]  Area 1     NaN     NaN     NaN
+3             plain PCA dims (descriptive)     pca_dims  290        18/18/18  77.0 [75.0, 79.0]  75.0 [73.0, 77.0]   70.0 [68.0, 72.0]  Area 1     NaN     NaN     NaN
+4               plain PCA PR (descriptive)           pr  290        18/18/18  34.5 [29.7, 39.3]  28.9 [25.2, 33.4]   21.6 [18.3, 25.5]  Area 1     NaN     NaN     NaN
+5                      correct trials only         dims  290        18/18/18   10.0 [8.0, 14.0]   10.0 [7.0, 13.0]      7.0 [6.0, 9.0]     tie  0.9435  0.0066  0.0133
+6               correct trials only, n_sig         nsig  290        18/18/18  14.0 [10.0, 20.0]   13.0 [8.0, 17.5]   15.0 [11.0, 19.0]  Area 3     NaN     NaN     NaN
+7                               25 ms bins         dims  290        18/18/18  24.0 [19.0, 27.0]  17.0 [14.0, 20.0]    11.0 [9.0, 15.0]  Area 1  0.0100  0.0033  0.0233
+8                        25 ms bins, n_sig         nsig  290        18/18/18  22.0 [17.0, 30.0]  22.0 [16.0, 31.0]   14.0 [10.0, 19.0]     tie     NaN     NaN     NaN
+9                                z-scoring         dims  290        18/18/18  51.0 [40.5, 60.0]  51.0 [43.0, 57.0]   37.0 [29.5, 43.0]     tie  0.9834  0.0299  0.0299
+10                        z-scoring, n_sig         nsig  290        18/18/18    7.0 [4.0, 11.0]    6.0 [3.0, 10.0]     7.0 [5.0, 12.0]     tie     NaN     NaN     NaN
+11                   trials >= 400 ms only         dims  252        15/15/15  26.0 [10.0, 44.5]  27.0 [13.5, 38.5]    12.0 [4.0, 23.0]  Area 2  0.8173  0.1561  0.1595
+12            trials >= 400 ms only, n_sig         nsig  252        15/15/15     3.0 [3.0, 5.0]     4.0 [3.5, 7.0]      3.0 [2.0, 4.0]  Area 2     NaN     NaN     NaN
+13                     + 1 s after outcome         dims  290        18/18/18  64.0 [55.0, 73.0]  62.0 [52.0, 69.5]   50.0 [43.0, 56.0]  Area 1  0.5847  0.0864  0.1296
+14              + 1 s after outcome, n_sig         nsig  290        18/18/18  65.0 [45.0, 89.5]  64.0 [48.0, 85.0]  88.0 [70.5, 108.5]  Area 3     NaN     NaN     NaN
+
+noise-only control vs data:
+                                            Area 1  Area 2  Area 3
+signal fraction (cv-var / total var), data  0.1515  0.1911  0.2329
+signal fraction, noise only                -0.0020 -0.0018  0.0009
+n_sig, data                                 8.0000  6.0000  8.0000
+n_sig, noise only                           0.0000  0.0000  0.0000
+
+--- leave-one-mouse-out (N = 248, median dims over 30 draws) ---
+               Area 1  Area 2  Area 3     top
+removed mouse                                
+1                39.5    38.0    21.0  Area 1
+2                39.0    37.0    23.0  Area 1
+3                40.0    35.0    21.0  Area 1
+4                37.5    36.0    18.0  Area 1
+5                43.0    40.0    20.0  Area 1
+6                40.5    35.0    23.0  Area 1
+7                38.5    35.0    26.0  Area 1
+8                37.0    38.0    18.0  Area 2
+9                40.5    36.0    19.0  Area 1
+10               41.5    36.0    20.0  Area 1
+11               38.5    39.5    23.0  Area 2
+12               38.0    39.5    23.0  Area 2
+13               39.0    39.5    21.5  Area 2
+14               40.0    37.0    22.0  Area 1
+15               39.5    36.0    21.0  Area 1
+16               37.0    33.5    21.0  Area 1
+17               41.0    36.0    21.0  Area 1
+18               40.5    39.0    21.0  Area 1
+top counts: {'Area 1': 14, 'Area 2': 4}
